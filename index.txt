@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Shoaib, websites, stores and AI agents</title>
+<meta name="claude:search" content="Personal services and portfolio site for a software engineer who builds landing pages, online stores, web apps, WhatsApp links and AI chat assistants for businesses. Visitors browse services, projects, a career timeline and an interactive API demo for an e-commerce backend. Near-black page with emerald accents, bilingual English and Arabic.">
+<meta name="description" content="Muhammad Shoaib (Shoaib Malik), software engineer in Amman. Landing pages, online stores, web apps, WhatsApp ordering and AI agents, deployed on the cloud. Arabic and English.">
+<meta name="theme-color" content="#09090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--s1:#111113;--s2:#18181b;--s3:#1f1f23;--line:#27272a;--line2:#3f3f46;--ink:#fafafa;--ink2:#d4d4d8;--mute:#a1a1aa;--dim:#8a8a93;--em:#10b981;--mint:#34d399;--em-bg:rgba(16,185,129,.1);--red:#f87171;--amber:#fbbf24;--sky:#38bdf8;--sans:Geist,Inter,system-ui,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1);--mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace}
+html[lang=ar]{--sans:"IBM Plex Sans Arabic",Geist,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.025em;font-weight:600}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.3}
+pre{overflow-x:auto;margin:0}code,pre{font-family:var(--mono)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:6px}
+::selection{background:rgba(52,211,153,.32);color:#fff}
+html{scrollbar-color:var(--line2) var(--bg)}
+input,textarea{caret-color:var(--mint)}
+a{text-underline-offset:.2em}
+h1,h2,h3,h4{text-wrap:balance}p,li{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.ltr{direction:ltr;text-align:left}
+.mono{font-family:var(--mono)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.8);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px}
+.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);font:700 13px var(--sans);letter-spacing:-.02em}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--s2)}
+.navr{display:flex;gap:8px;align-items:center}
+.lang{height:36px;min-width:44px;border:1px solid var(--line);background:var(--s1);border-radius:8px;padding:0 12px;font-size:14px;font-weight:500}
+.lang:hover{border-color:var(--line2)}
+@media(max-width:760px){.links{display:none}.navr{margin-inline-start:auto}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--s1);transition:background .15s ease,border-color .15s ease,transform .16s var(--ease-out)}
+.btn:hover{background:var(--s2);border-color:var(--line2)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri:hover{background:#e4e4e7}
+.btn.sm{height:36px;padding:0 14px;font-size:14px}
+.btn svg{width:16px;height:16px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0);background-size:24px 24px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(56px,9vw,112px)}
+@media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.2vw,56px)}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:54ch;margin:20px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.meta b{color:var(--ink2);font-weight:500}
+
+.win{background:var(--s1);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+.win .bar{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--s2)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+.win .bar i:nth-child(1){background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar span{margin-inline-start:10px;font:12px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.reqline{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font:13px var(--mono);direction:ltr;white-space:nowrap;overflow-x:auto}
+.win pre{padding:14px 16px;font-size:12.5px;line-height:1.65;max-height:330px;direction:ltr;text-align:left}
+.k{color:#7dd3fc}.s{color:#86efac}.n{color:#fdba74}.b{color:#fda4af}.c{color:var(--dim)}
+
+/* sections */
+section{padding-block:clamp(64px,9vw,112px)}
+.sh{margin-bottom:40px;max-width:720px}
+.sh h2{font-size:clamp(28px,3.6vw,40px)}
+.sh p{color:var(--mute);margin:14px 0 0;font-size:17px;max-width:65ch}
+.alt{background:var(--s1);border-block:1px solid var(--line)}
+
+/* stack */
+.stackgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sg{background:var(--bg);padding:22px}
+.alt .sg{background:var(--s1)}
+.sg h3{font-size:15px;font-weight:600;margin-bottom:12px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.sg h3::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--em)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--s2);border-radius:6px;padding:3px 9px;font-size:13px;color:var(--ink2);white-space:nowrap}
+
+/* projects */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--s1);margin-bottom:16px}
+@media(max-width:920px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat .txt{padding:clamp(22px,3vw,36px)}
+.feat h3{font-size:clamp(26px,2.8vw,32px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{font:500 12px var(--sans);color:var(--mint);background:var(--em-bg);border:1px solid rgba(16,185,129,.25);border-radius:999px;padding:2px 10px;letter-spacing:0}
+.feat p.d{color:var(--mute);margin:14px 0 0}
+.flist{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 20px}
+.flist li{display:flex;gap:10px;font-size:14.5px;color:var(--ink2)}
+.flist li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--em-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%2334d399' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.feat .vis{border-inline-start:1px solid var(--line);background:var(--bg);padding:clamp(20px,3vw,32px);display:grid;gap:0;align-content:center}
+@media(max-width:920px){.feat .vis{border-inline-start:0;border-top:1px solid var(--line)}}
+.layer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.layer:first-child{border-top:0;padding-top:0}.layer:last-child{padding-bottom:0}
+.layer b{font:500 13px var(--mono);color:var(--ink);direction:ltr}
+.layer span{font:12px var(--mono);color:var(--dim);text-align:end;direction:ltr}
+.layer div{grid-column:1/-1;color:var(--mute);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--s1);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.card:hover{border-color:var(--line2)}
+.thumb{height:150px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:14.5px}
+.card .chips{margin-top:auto;padding-top:10px}
+.card a.more{font-size:14px;color:var(--mint);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.card a.more .arr{width:14px;height:14px}
+html[dir=rtl] .arr,html[dir=rtl] .btn svg:has(use[href="#i-arr"]){transform:scaleX(-1)}
+.card a.more:hover{text-decoration:underline}
+.priv{font-size:13px;color:var(--dim)}
+/* thumbs */
+.t-gstore{background:#0b0b0b;display:flex;align-items:flex-end;justify-content:space-between;padding:16px 18px}
+.t-gstore b{font:700 54px/0.85 "Barlow Condensed",sans-serif;color:#e8ff2a;letter-spacing:.01em}
+.t-gstore span{font:700 13px "Barlow Condensed",sans-serif;color:#0b0b0b;background:#e8ff2a;padding:3px 8px;align-self:flex-start}
+.t-code{background:#0c0c0e;padding:14px 16px;font:12px/1.7 var(--mono);color:var(--mute);direction:ltr;text-align:left;white-space:pre}
+
+/* playground */
+.client{border:1px solid var(--line);border-radius:16px;background:var(--s1);overflow:hidden;display:grid;grid-template-columns:240px minmax(0,1fr)}
+@media(max-width:980px){.client{grid-template-columns:minmax(0,1fr)}}
+.side{border-inline-end:1px solid var(--line);background:var(--bg);padding:10px;direction:ltr}
+@media(max-width:980px){.side{border-inline-end:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px}.grp{display:contents}.grp>div{display:none}}
+.grp>div{font-size:11.5px;color:var(--dim);padding:12px 8px 6px;font-weight:500}
+.ep{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 8px;border:0;border-radius:7px;background:none;text-align:start;white-space:nowrap;color:var(--ink2)}
+.ep:hover{background:var(--s2)}
+.ep[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.ep .p{font:12.5px var(--mono);overflow:hidden;text-overflow:ellipsis}
+.ep .lock{margin-inline-start:auto;width:12px;height:12px;flex:none;opacity:.6}
+.m{font:600 10.5px var(--mono);width:44px;flex:none;text-align:start}
+.m.GET{color:var(--sky)}.m.POST{color:var(--mint)}.m.PATCH{color:var(--amber)}.m.DELETE{color:var(--red)}
+.mainp{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.urlbar{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line);direction:ltr}
+.urlbox{flex:1;display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:13.5px var(--mono);white-space:nowrap;overflow-x:auto}
+.urlbox .host{color:var(--dim)}
+.send{height:44px;padding:0 22px;border-radius:10px;border:0;background:var(--em);color:#04110b;font-weight:600;font-size:15px}
+.send:hover{background:var(--mint)}
+.send:disabled{opacity:.6}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.panes{grid-template-columns:minmax(0,1fr)}}
+.pane{display:flex;flex-direction:column;min-height:420px}
+.pane+.pane{border-inline-start:1px solid var(--line)}
+@media(max-width:760px){.pane+.pane{border-inline-start:0;border-top:1px solid var(--line)}}
+.tabs{display:flex;align-items:center;gap:2px;height:44px;padding:0 10px;border-bottom:1px solid var(--line);direction:ltr}
+.tab{height:44px;padding:0 10px;border:0;background:none;font-size:13.5px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--em)}
+.tab .n{font:11px var(--mono);color:var(--dim);margin-inline-start:4px}
+.tabs .right{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--mute)}
+.tp{padding:14px;flex:1;direction:ltr;text-align:left}
+.tp[hidden]{display:none}
+.desc{color:var(--mute);font-size:13.5px;margin:0 0 14px;direction:auto;text-align:start}
+html[dir=rtl] .desc{direction:rtl;text-align:right}
+.kv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kv>*{border-bottom:1px solid var(--line);padding:0 10px;min-height:40px;display:flex;align-items:center;font:13px var(--mono)}
+.kv>*:nth-last-child(-n+2){border-bottom:0}
+.kv .key{color:var(--mute);background:var(--bg);border-inline-end:1px solid var(--line)}
+.kv input,.kv select{width:100%;height:38px;border:0;background:transparent;font:16px var(--mono);font-size:max(16px,13px);padding:0;outline:none}
+.kv select{background:var(--s1)}
+.kv .val{padding:0}
+.kv .val>*{padding:0 10px}
+textarea{width:100%;min-height:220px;resize:vertical;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;font:14px/1.6 var(--mono);outline:none}
+textarea:focus,.kv input:focus{outline:none}
+.kv .val:focus-within{box-shadow:inset 0 0 0 1px var(--em)}
+.authbox{display:grid;gap:12px;font-size:14px}
+.authbox label{display:flex;align-items:center;gap:10px;color:var(--ink2);direction:auto}
+.authbox input{width:18px;height:18px;accent-color:var(--em)}
+.tok{font:12px/1.5 var(--mono);color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.hint{font-size:13px;color:var(--dim);direction:auto}
+.empty{color:var(--dim);font-size:13.5px}
+.resbody{font-size:12.5px;line-height:1.65;max-height:520px}
+.status{font:600 12px var(--mono);border-radius:6px;padding:2px 8px}
+.ok{background:rgba(16,185,129,.12);color:var(--mint)}.bad{background:rgba(248,113,113,.12);color:var(--red)}
+.trace{display:grid;gap:10px}
+.t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font:12.5px var(--mono)}
+.t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.t em{font-style:normal;color:var(--dim)}
+.t i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--s3);position:relative;overflow:hidden}
+.t i b{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--em)}
+.hdrs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font:12.5px var(--mono)}
+.hdrs dt{color:var(--mute)}.hdrs dd{margin:0;color:var(--ink2);overflow-wrap:anywhere}
+.pgfoot{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-top:16px;font-size:13.5px;color:var(--mute)}
+.pgfoot code{color:var(--ink2);background:var(--s2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:12.5px}
+.ghost{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--s1);font-size:12.5px;color:var(--mute)}
+.ghost:hover{color:var(--ink);border-color:var(--line2)}
+
+
+.contact{border:1px solid var(--line);border-radius:18px;background:var(--s1);padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact h2{font-size:clamp(28px,3.6vw,40px);max-width:18ch}
+.contact p{color:var(--mute);margin:12px 0 0;max-width:46ch}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:28px;font-size:14px;color:var(--dim)}
+footer nav{all:unset;display:flex;gap:18px}
+footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
+/* v3: services-first */
+.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.avatar{flex-shrink:0;width:44px;height:44px;border-radius:12px;background:var(--em);display:grid;place-items:center;font:700 16px var(--sans);letter-spacing:-.02em;color:#04110b}
+.who b{display:block;font-size:15px;font-weight:600}
+.who span{font-size:13.5px;color:var(--mute)}
+.scene{position:relative;padding-bottom:40px}
+.browser{background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(0,0,0,.7)}
+.browser .bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--s2)}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.browser .bar i:nth-child(1){background:#ff5f57}.browser .bar i:nth-child(2){background:#febc2e}.browser .bar i:nth-child(3){background:#28c840}
+.addr{margin-inline-start:10px;flex:1;height:24px;border-radius:6px;background:var(--bg);font:12px/24px var(--mono);color:var(--dim);padding:0 10px;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden}
+.site{padding:18px;background:linear-gradient(180deg,#0f1512,#0c0d10)}
+.site .sn{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:18px}
+.site .sn b{color:var(--ink);font-size:15px}
+.site .sn span{background:var(--em);color:#04110b;border-radius:6px;padding:3px 10px;font-weight:600;font-size:12px}
+.site h4{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.02em;max-width:16ch}
+.site p{margin:8px 0 14px;font-size:13px;color:var(--mute)}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prod{border:1px solid var(--line);border-radius:10px;background:var(--s1);padding:8px}
+.prod i{display:block;height:54px;border-radius:7px;background:linear-gradient(150deg,#1d3b30,#13261f)}
+.prod:nth-child(2) i{background:linear-gradient(150deg,#3b331d,#241f12)}
+.prod:nth-child(3) i{background:linear-gradient(150deg,#1d2a3b,#121a24)}
+.prod b{display:block;font-size:12px;margin-top:7px;font-weight:500}
+.prod span{font:500 12px var(--sans);font-variant-numeric:tabular-nums;color:var(--mint)}
+.chat{position:absolute;inset-inline-end:-8px;bottom:0;width:min(270px,72%);background:#0b141a;border:1px solid #1f2c33;border-radius:16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.8);overflow:hidden;font-size:13px}
+.chat .ch{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1f2c33}
+.chat .ch i{width:28px;height:28px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.chat .ch i svg{width:16px;height:16px;color:#04110b}
+.chat .ch b{display:block;font-size:13px}.chat .ch small{color:#8696a0;font-size:11.5px}
+.msgs{padding:10px;display:grid;gap:6px}
+.bub{max-width:85%;padding:6px 9px;border-radius:8px;line-height:1.4}
+.bub.in{background:#202c33;justify-self:start}
+@keyframes arrive{from{opacity:0;transform:translateY(8px) scale(.97);filter:blur(4px)}}
+.msgs .bub{animation:arrive .6s var(--ease-out) both;transform-origin:bottom}
+.msgs .bub:nth-child(1){animation-delay:.5s}.msgs .bub:nth-child(2){animation-delay:1.6s}.msgs .bub:nth-child(3){animation-delay:2.7s}
+.bub.out{background:#005c4b;justify-self:end}
+html[dir=rtl] .bub.in{justify-self:end}html[dir=rtl] .bub.out{justify-self:start}
+.ex{position:absolute;top:-12px;inset-inline-start:14px;font-size:11.5px;color:var(--dim);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+@media(max-width:520px){.chat{position:relative;inset:auto;width:100%;margin-top:12px}.scene{padding-bottom:0}}
+
+.svc{border-top:1px solid var(--line)}
+.sv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px clamp(24px,5vw,72px);padding-block:clamp(24px,3vw,34px);border-bottom:1px solid var(--line)}
+@media(max-width:760px){.sv{grid-template-columns:minmax(0,1fr)}}
+.sv h3{font-size:clamp(21px,2.2vw,26px);display:flex;align-items:center;gap:12px}
+.sv h3 svg{flex:none;width:22px;height:22px;color:var(--mint)}
+.sv p{margin:10px 0 0;color:var(--mute);font-size:16px;max-width:52ch}
+.sv ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;align-content:start;padding-top:6px}
+.sv li{display:flex;gap:10px;font-size:15px;color:var(--ink2)}
+.sv li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--em)}
+.sv .proof{margin-top:12px;font-size:14px;color:var(--dim)}
+.sv .proof a{color:var(--mint);text-decoration:underline;text-decoration-color:rgba(52,211,153,.4)}
+.sv .proof a:hover{text-decoration-color:var(--mint)}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(40px,5vw,56px)}
+.step{background:var(--bg);padding:22px}
+.step b{display:block;font:600 28px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--mint);margin-bottom:14px;letter-spacing:-.03em}
+.step h3{font-size:16px;margin-bottom:6px}
+.step p{margin:0;color:var(--mute);font-size:14px}
+
+.tl{position:relative;display:grid;gap:0;max-width:820px}
+.tl::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:7px;width:2px;background:var(--line2)}
+.ti{position:relative;padding-inline-start:40px;padding-bottom:28px}
+.ti:last-child{padding-bottom:0}
+.ti::before{content:"";position:absolute;inset-inline-start:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line2)}
+.ti.now::before{border-color:var(--em);background:var(--em)}
+.ti .when{font:600 13px var(--sans);font-variant-numeric:tabular-nums;color:var(--mint)}
+.ti h3{font-size:18px;margin:4px 0 6px}
+.ti p{margin:0;color:var(--mute);font-size:15px;max-width:62ch}
+.ti .chips{margin-top:10px}
+
+/* v5: press + hover feedback, tap sizes, skip link, hero entrance */
+.btn:active,.send:active,.lang:active,.ghost:active,.ep:active{transform:scale(.97)}
+.send,.lang,.ghost{transition:transform .16s var(--ease-out),background .15s ease,border-color .15s ease}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0) scale(.97)}}
+.card a.more span,footer .wrap a,.sv .proof a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .22s var(--ease-out)}
+html[dir=rtl] .card a.more span,html[dir=rtl] footer .wrap a,html[dir=rtl] .sv .proof a{background-position:100% 100%}
+.card a.more:hover span,footer .wrap a:hover,.sv .proof a:hover{background-size:100% 1px}
+.sv .proof a{text-decoration:none}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);font-weight:600;padding:10px 16px;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px}
+@media(pointer:coarse){.links a,.lang,.btn.sm,.ghost,.ep{min-height:44px}.links a{display:inline-flex;align-items:center}}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+.hero .wrap>div:first-child>*{animation:enter .7s var(--ease-out) both}
+.hero .wrap>div:first-child>:nth-child(2){animation-delay:.06s}.hero .wrap>div:first-child>:nth-child(3){animation-delay:.12s}
+.hero .wrap>div:first-child>:nth-child(4){animation-delay:.18s}.hero .wrap>div:first-child>:nth-child(5){animation-delay:.24s}
+.scene{animation:enter .9s .2s var(--ease-out) both}
+@media(prefers-reduced-motion:reduce){.hero .wrap>div:first-child>*,.scene{animation:none}.msgs .bub{animation:fade .4s ease both!important;transform:none}}
+@keyframes fade{from{opacity:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#services" data-i="skip">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 16 16"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 017 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h4"/></g></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 11a2 2 0 01-2 1.7h-9a2 2 0 01-2-1.7z"/><path d="M9 10V6a3 3 0 016 0v4"/></g></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2c.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4 4 0 00.5-8 6 6 0 00-11.5 1.5A3.3 3.3 0 007 18z"/><path d="M12 15v-4m-2 2l2-2 2 2"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></g></symbol>
+</svg>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span class="mark">SM</span>Shoaib Malik</a>
+  <div class="links">
+    <a href="#services" data-i="nSvc">Services</a>
+    <a href="#work" data-i="nWork">Work</a>
+    <a href="#journey" data-i="nJourney">Journey</a>
+    <a href="#playground" data-i="nPg">Live demo</a>
+  </div>
+  <div class="navr">
+    <button class="lang" id="lang" aria-label="Switch language">عربي</button>
+    <a class="btn sm pri" href="#contact" data-i="nContact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="who"><span class="avatar">MS</span><div><b data-i="name">Muhammad Shoaib</b><span data-i="handle">Shoaib Malik · Software engineer, Amman</span></div></div>
+    <h1 data-i="hTitle">Websites, online stores and <em>AI agents</em> that bring your business customers.</h1>
+    <p class="lead" data-i="hLead">I build landing pages, web apps and stores, connect them to WhatsApp, add AI assistants that answer and take orders, and put it all online on the cloud. Arabic and English, from first call to launch.</p>
+    <div class="cta">
+      <a class="btn pri" data-wa href="https://wa.me/962788830216" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="c1">Message me on WhatsApp</span></a>
+      <a class="btn" href="#services" data-i="c2">See services</a>
+    </div>
+    <div class="meta">
+      <span data-i="m1"><b>Arabic</b> and English sites</span>
+      <span data-i="m2"><b>Web, AI, cloud</b> in one place</span>
+      <span data-i="m3"><b>Coding</b> since 2020</span>
+    </div>
+  </div>
+  <div class="scene" aria-label="Example of a store website with a WhatsApp assistant">
+    <span class="ex" data-i="exTag">Example</span>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">yourstore.com</span></div>
+      <div class="site">
+        <div class="sn"><b data-i="exStore">Your Store</b><span data-i="exOrder">Order now</span></div>
+        <h4 data-i="exH">New arrivals, delivered across Jordan</h4>
+        <p data-i="exP">Pay by card or cash on delivery.</p>
+        <div class="prods">
+          <div class="prod"><i></i><b data-i="exP1">Smart Watch</b><span>189 JOD</span></div>
+          <div class="prod"><i></i><b data-i="exP2">Desk Lamp</b><span>79 JOD</span></div>
+          <div class="prod"><i></i><b data-i="exP3">Earbuds</b><span>59 JOD</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="chat">
+      <div class="ch"><i><svg><use href="#i-wa"/></svg></i><div><b data-i="exBot">Store assistant</b><small data-i="exOnline">online</small></div></div>
+      <div class="msgs">
+        <div class="bub in" data-i="exM1">Do you deliver to Zarqa?</div>
+        <div class="bub out" data-i="exM2">Yes, in 1 to 2 days. Want me to place the order for the Smart Watch?</div>
+        <div class="bub in" data-i="exM3">Yes please</div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section id="services"><div class="wrap">
+  <div class="sh"><h2 data-i="svTitle">What I can build for you</h2><p data-i="svLead">Start small with a page or a WhatsApp link, then grow into a full store or an AI assistant when you need it.</p></div>
+  <div class="svc" id="svc"></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+<section id="work" class="alt"><div class="wrap">
+  <div class="sh"><h2 data-i="wTitle">Projects I've built</h2><p data-i="wLead">Real code you can open on GitHub. KIShop is the full online store I'm turning into a ready-to-sell product.</p></div>
+
+  <article class="feat">
+    <div class="txt">
+      <h3>KIShop <span class="badge" data-i="fTag">Online store</span></h3>
+      <p class="d" data-i="fDesc">A complete online store: customer accounts, a product catalog in Arabic and English, cart, card payments through Stripe or cash on delivery, order tracking and an admin area to run it. The backend is ASP.NET Core with SQL Server, in three clean layers.</p>
+      <ul class="flist" id="kiFeatures"></ul>
+      <div class="cta" style="margin-top:26px">
+        <a class="btn pri" href="#playground"><span data-i="fTry">Try its API live</span><svg><use href="#i-arr"/></svg></a>
+        <a class="btn" href="https://github.com/shoaibmalik1/KIShop"><svg><use href="#i-gh"/></svg><span data-i="fCode">Source code</span></a>
+      </div>
+    </div>
+    <div class="vis" aria-label="KIShop layers">
+      <div class="layer"><b>KIShop.PL</b><span>Web API</span><div data-i="l1">Controllers for customers, admins and accounts, JWT login, Arabic and English, one error format</div></div>
+      <div class="layer"><b>KIShop.BLL</b><span>Services</span><div data-i="l2">Business rules for login, cart, checkout, orders, reviews and files</div></div>
+      <div class="layer"><b>KIShop.DAL</b><span>EF Core</span><div data-i="l3">Database access, repositories, translated product and category tables</div></div>
+      <div class="layer"><b>SQL Server</b><span>Identity</span><div data-i="l4">Users and roles, catalog, carts, orders and reviews</div></div>
+    </div>
+  </article>
+
+  <div class="grid" id="projects"></div>
+</div></section>
+<section id="playground"><div class="wrap">
+  <div class="sh"><h2 data-i="pTitle">Try the store's backend yourself</h2>
+  <p data-i="pLead">For technical teams: this is the API behind KIShop, the online store above, built in ASP.NET Core. Pick an endpoint, edit the request and send it. Routes, bodies and responses follow the real code. Log in first to unlock the cart and checkout.</p></div>
+
+  <div class="client">
+    <div class="side" id="eps"></div>
+    <div class="mainp">
+      <div class="urlbar">
+        <div class="urlbox" id="url"></div>
+        <button class="send" id="send" data-i="pSend">Send</button>
+      </div>
+      <div class="panes">
+        <div class="pane">
+          <div class="tabs" role="tablist" id="reqTabs">
+            <button class="tab" role="tab" data-t="params">Params</button>
+            <button class="tab" role="tab" data-t="body">Body</button>
+            <button class="tab" role="tab" data-t="auth">Auth</button>
+            <div class="right"><button class="ghost" id="curl" data-i="pCurl">Copy as curl</button></div>
+          </div>
+          <div class="tp" data-p="params"><p class="desc" id="epDesc"></p><div id="fields"></div></div>
+          <div class="tp" data-p="body" hidden><textarea id="body" spellcheck="false" aria-label="Request body"></textarea></div>
+          <div class="tp" data-p="auth" hidden>
+            <div class="authbox">
+              <label><input type="checkbox" id="useTok"><span data-i="pAuth">Send Authorization: Bearer token</span></label>
+              <div class="tok" id="tok"></div>
+              <div class="hint" data-i="pAuthHint">Call POST /Api/auth/Account/Login to get a token. It is attached here automatically.</div>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="tabs" role="tablist" id="resTabs">
+            <button class="tab" role="tab" data-t="rbody">Body</button>
+            <button class="tab" role="tab" data-t="rhead">Headers</button>
+            <button class="tab" role="tab" data-t="rtrace">Trace</button>
+            <div class="right"><span class="status" id="st"></span><span id="ms"></span><span id="sz"></span></div>
+          </div>
+          <div class="tp" data-r="rbody"><pre class="resbody" id="out" aria-live="polite"></pre></div>
+          <div class="tp" data-r="rhead" hidden><dl class="hdrs" id="hdrs"></dl></div>
+          <div class="tp" data-r="rtrace" hidden><div class="trace" id="trace"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pgfoot">
+    <span><span data-i="pNote">Runs in your browser with sample data, no server behind it. Demo login:</span> <code>demo@kishop.dev</code> <code>Demo@1234</code></span>
+    <button class="ghost" id="reset" data-i="pReset">Reset demo data</button>
+  </div>
+</div></section>
+<section id="journey" class="alt"><div class="wrap">
+  <div class="sh"><h2 data-i="jTitle">How I got here</h2><p data-i="jLead">Six years of learning by building, from C at university to full online stores and AI.</p></div>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <div class="sh"><h2 data-i="sTitle">Tools behind the work</h2><p data-i="sLead">The languages, frameworks and services I use to build and run your project.</p></div>
+  <div class="stackgrid" id="stackgrid"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <div><h2 data-i="cTitle">Have a business that needs a website or an assistant?</h2><p data-i="cLead">Tell me what you sell and who your customers are. I'll suggest the smallest thing that gets you results, and we grow from there. Open to full-time roles too.</p></div>
+    <div class="cta">
+      <a class="btn pri" data-wa href="https://wa.me/962788830216" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="cWa">WhatsApp</span> <span class="ltr num" dir="ltr">+962 78 883 0216</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/shoaib-malik-dev"><svg><use href="#i-in"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/shoaibmalik1"><svg><use href="#i-gh"/></svg>GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span data-i="foot">© 2026 Muhammad Shoaib (Shoaib Malik)</span>
+  <nav><a href="#services" data-i="nSvc">Services</a><a href="#work" data-i="nWork">Work</a><a href="https://github.com/shoaibmalik1">GitHub</a><a href="https://www.linkedin.com/in/shoaib-malik-dev">LinkedIn</a></nav>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const AR={skip:'تخطّى للمحتوى',nSvc:'الخدمات',nWork:'الأعمال',nJourney:'مسيرتي',nPg:'تجربة حيّة',nContact:'تواصل',
+name:'محمد شعيب',handle:'شعيب ملك · مهندس برمجيات، عمّان',
+hTitle:'مواقع ومتاجر إلكترونية و<em>مساعدين ذكاء اصطناعي</em> بيجيبوا لشغلك زباين.',
+hLead:'ببني صفحات هبوط ومواقع ومتاجر، وبربطها على واتساب، وبضيف مساعد ذكي بيرد على الزباين وبياخد الطلبات، وبرفع كل إشي أونلاين على الكلاود. بالعربي والإنجليزي، من أول مكالمة لحد الإطلاق.',
+c1:'راسلني على واتساب',cWa:'واتساب',c2:'شوف الخدمات',
+m1:'مواقع <b>عربي</b> وإنجليزي',m2:'<b>ويب، ذكاء اصطناعي، كلاود</b> بمكان واحد',m3:'<b>ببرمج</b> من 2020',
+exTag:'مثال',exStore:'متجرك',exOrder:'اطلب هلأ',exH:'وصل جديد، توصيل لكل الأردن',exP:'ادفع بالبطاقة أو كاش عند الاستلام.',exP1:'ساعة ذكية',exP2:'لمبة مكتب',exP3:'سماعات',exBot:'مساعد المتجر',exOnline:'متصل',
+exM1:'بتوصلوا عالزرقا؟',exM2:'أكيد، خلال يوم أو يومين. أثبتلك طلب الساعة الذكية؟',exM3:'آه لو سمحت',
+svEy:'الخدمات',svTitle:'شو بقدر أعملك',svLead:'ابدأ بإشي صغير زي صفحة أو رابط واتساب، وبعدين كبّرها لمتجر كامل أو مساعد ذكي لما تحتاج.',
+wEy:'الأعمال',wTitle:'مشاريع بنيتها',wLead:'كود حقيقي بتقدر تفتحه على GitHub. KIShop متجر كامل عم بحوّله لمنتج جاهز للبيع.',
+fTag:'متجر إلكتروني',fDesc:'متجر إلكتروني كامل: حسابات للزباين، كتالوج منتجات بالعربي والإنجليزي، سلة، دفع بالبطاقة عن طريق Stripe أو كاش عند الاستلام، تتبع الطلبات، ولوحة Admin لإدارته. الـ Backend مبني بـ ASP.NET Core و SQL Server بثلاث طبقات مرتبة.',
+fTry:'جرّب الـ API تبعه',fCode:'الكود',
+l1:'Controllers للزباين والأدمن والحسابات، تسجيل دخول JWT، عربي وإنجليزي، شكل موحّد للأخطاء',
+l2:'قواعد العمل للدخول والسلة والدفع والطلبات والتقييمات والملفات',
+l3:'الوصول لقاعدة البيانات، Repositories، وجداول ترجمة للمنتجات والتصنيفات',
+l4:'المستخدمين والصلاحيات، الكتالوج، السلال، الطلبات والتقييمات',
+st1:'طبقات',st2:'endpoint',st3:'لغتين',
+pEy:'للفرق التقنية',pTitle:'جرّب الـ Backend تبع المتجر بنفسك',pLead:'هاد الـ API اللي ورا KIShop، المتجر اللي فوق، مبني بـ ASP.NET Core. اختار endpoint، عدّل الطلب وابعته. المسارات والـ body والردود ماشية على الكود الحقيقي. سجّل دخول أول عشان تفتح السلة والدفع.',
+pSend:'ابعت',pCurl:'نسخ كـ curl',pAuth:'ابعت Authorization: Bearer token',pAuthHint:'نادِ POST /Api/auth/Account/Login عشان تاخد توكن، وبينحط هون لحاله.',
+pNote:'بتشتغل بمتصفحك ببيانات تجريبية، بدون سيرفر. دخول التجربة:',pReset:'رجّع بيانات التجربة',
+jEy:'مسيرتي',jTitle:'كيف وصلت لهون',jLead:'ست سنين من التعلم بالبناء، من لغة C بالجامعة لمتاجر كاملة وذكاء اصطناعي.',
+sEy:'المهارات',sTitle:'الأدوات اللي ورا الشغل',sLead:'اللغات والأدوات والخدمات اللي ببني فيها مشروعك وبشغّله.',
+cTitle:'عندك شغل محتاج موقع أو مساعد ذكي؟',cLead:'احكيلي شو بتبيع ومين زباينك، وأنا بقترح أصغر إشي بيجيبلك نتيجة، وبنكبر من هناك. ومتاح كمان لوظائف بدوام كامل.',
+foot:'© 2026 محمد شعيب (شعيب ملك)'};
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in EN))EN[e.dataset.i]=e.innerHTML});
+let lang='en';try{lang=localStorage.getItem('sm-lang')||'en'}catch(e){}
+function applyLang(){
+  const d=lang==='ar'?AR:EN;
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>{if(d[e.dataset.i])e.innerHTML=d[e.dataset.i]});
+  $('#lang').textContent=lang==='ar'?'English':'عربي';
+  const waMsg=encodeURIComponent(lang==='ar'?'مرحبا شعيب، شفت موقعك وبدي أحكي معك عن مشروع.':'Hi Shoaib, I saw your website and would like to talk about a project.');
+  document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/962788830216?text='+waMsg);
+  renderLists();renderEp();updTok();
+}
+$('#lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('sm-lang',lang)}catch(e){}applyLang()});
+
+const SVC=[
+ {i:'page',en:['Landing pages','A fast one-page site for a product, an offer or an event, built to turn visitors into messages and orders.',['Arabic and English, made for phones first','WhatsApp and call buttons in view','Domain and hosting set up for you'],'This site is one example.'],
+  ar:['صفحات هبوط','صفحة وحدة سريعة لمنتج أو عرض أو مناسبة، مبنية عشان تحوّل الزوار لرسائل وطلبات.',['عربي وإنجليزي، ومصممة للموبايل أول','أزرار واتساب واتصال قدام العين','بجهزلك الدومين والاستضافة'],'هالموقع نفسه مثال.']},
+ {i:'store',en:['Online stores','Sell online with your own store, not only through social media messages.',['Products and categories in Arabic and English','Card payment or cash on delivery','Orders, stock and an admin panel'],'Built on <a href="#work">KIShop</a>.'],
+  ar:['متاجر إلكترونية','بيع أونلاين بمتجرك الخاص، مش بس عن طريق رسائل السوشال ميديا.',['منتجات وتصنيفات بالعربي والإنجليزي','دفع بالبطاقة أو كاش عند الاستلام','طلبات ومخزون ولوحة تحكم'],'مبني على <a href="#work">KIShop</a>.']},
+ {i:'bot',en:['AI agents and chatbots','An assistant on WhatsApp or your website that answers common questions, shares prices and collects orders, then hands over to you.',['Trained on your products and FAQs','Works on WhatsApp or website chat','Sends you each order summary'],'New service. Ask me for a demo.'],
+  ar:['مساعدين ذكاء اصطناعي وشات بوت','مساعد على واتساب أو موقعك بيرد على الأسئلة المتكررة، وبيعطي الأسعار، وبياخد الطلبات، وبعدين بيسلّمك ياها.',['مدرّب على منتجاتك وأسئلة زباينك','بيشتغل على واتساب أو شات الموقع','بيبعتلك ملخص كل طلب'],'خدمة جديدة. اطلب مني تجربة.']},
+ {i:'wa',en:['WhatsApp links and ordering','Click-to-chat buttons and links with a ready message, so customers reach you in one tap from Instagram, Facebook or your site.',['Pre-filled order messages','A QR code for your shop or flyer','A link for each product or offer'],'Ready in a day.'],
+  ar:['روابط واتساب وطلبات','أزرار وروابط محادثة برسالة جاهزة، عشان الزبون يوصلك بكبسة وحدة من انستغرام أو فيسبوك أو موقعك.',['رسائل طلب معبّاة مسبقاً','QR code لمحلك أو بروشورك','رابط لكل منتج أو عرض'],'بتجهز بيوم.']},
+ {i:'code',en:['Web apps and backends','Booking systems, dashboards, customer portals and APIs, built on a proper backend so they can grow.',['Login and user roles','Admin dashboards','APIs in ASP.NET Core or Node.js'],'See the <a href="#playground">live API demo</a>.'],
+  ar:['تطبيقات ويب و Backend','أنظمة حجز، لوحات تحكم، بوابات زباين و APIs، مبنية على Backend مرتب عشان تكبر معك.',['تسجيل دخول وصلاحيات','لوحات تحكم للإدارة','APIs بـ ASP.NET Core أو Node.js'],'شوف <a href="#playground">تجربة الـ API الحيّة</a>.']},
+ {i:'cloud',en:['Cloud hosting and launch','I put your site or app online on your domain with HTTPS, and keep it running when something breaks.',['Domain, DNS and SSL','Hosting for .NET, Node.js or static sites','Safe updates after launch'],'I deployed KIShop with SSL.'],
+  ar:['استضافة كلاود وإطلاق','برفع موقعك أو تطبيقك أونلاين على الدومين تبعك مع HTTPS، وبضل وراه إذا صار أي عطل.',['دومين و DNS و SSL','استضافة لـ .NET أو Node.js أو مواقع ثابتة','تحديثات آمنة بعد الإطلاق'],'رفعت KIShop مع SSL.']}];
+const STEPS={en:[['Talk','You tell me about your business and what you want more of.'],['Plan','I suggest the smallest version that works, with a clear price and time.'],['Build','You see progress early and give feedback as we go.'],['Launch','It goes live on your domain, and I stay around for support.']],
+ ar:[['نحكي','بتحكيلي عن شغلك وشو بدك يزيد عندك.'],['نخطط','بقترح أصغر نسخة بتزبط، بسعر ووقت واضحين.'],['نبني','بتشوف الشغل من بدري وبتعطي رأيك أول بأول.'],['نطلق','بنزل عالدومين تبعك، وبضل موجود للدعم.']]};
+const FEAT={en:['Customer accounts with email confirmation and password reset','Products and categories in Arabic and English','Search, price filters, sorting and pages','Cart that checks stock','Card payment with Stripe, or cash on delivery','Order status from pending to delivered','Reviews only from buyers who received the order','Admin area for products, categories, orders and users','Secure login with JWT and user roles'],
+ ar:['حسابات زباين مع تأكيد الإيميل واستعادة كلمة السر','منتجات وتصنيفات بالعربي والإنجليزي','بحث وفلترة بالسعر وترتيب وصفحات','سلة بتفحص المخزون','دفع بالبطاقة عن طريق Stripe أو كاش عند الاستلام','حالة الطلب من قيد الانتظار للتوصيل','التقييم بس لمين وصله الطلب','لوحة Admin للمنتجات والتصنيفات والطلبات والمستخدمين','تسجيل دخول آمن بـ JWT وصلاحيات']};
+const PROJ=[
+ {n:'GStore',th:'<div class="thumb t-gstore"><b>GSTORE</b><span>AR / EN</span></div>',en:'Bilingual Arabic and English storefront for performance wearables, with an admin panel and a bold editorial look.',ar:'متجر بلغتين عربي وإنجليزي لملابس رياضية ذكية، مع لوحة تحكم Admin وتصميم تحريري جريء.',t:['Bilingual AR/EN','Admin panel','UI design']},
+ {n:'mern-estate',th:'<div class="thumb t-code"><span class="c">// routes/listing.route.js</span>\n<span class="k">router</span>.post(<span class="s">\'/create\'</span>, verifyToken,\n  createListing);\n<span class="k">router</span>.get(<span class="s">\'/get\'</span>, getListings);</div>',en:'Real estate listings web app on the MERN stack.',ar:'تطبيق ويب لإعلانات العقارات على MERN stack.',t:['MongoDB','Express','React','Node.js'],u:'https://github.com/shoaibmalik1/mern-estate'},
+ {n:'mern-auth',th:'<div class="thumb t-code"><span class="c">// sign in flow</span>\n<span class="k">const</span> token = jwt.sign(\n  { id: user._id },\n  process.env.<span class="n">JWT_SECRET</span>);</div>',en:'Sign-up and login flow on the MERN stack, styled with Tailwind CSS.',ar:'نظام تسجيل وتسجيل دخول على MERN stack، مصمم بـ Tailwind CSS.',t:['MERN','JWT','Tailwind CSS'],u:'https://github.com/shoaibmalik1/mern-auth'}];
+const TL=[
+ {w:'2020',en:['Started programming','C was my first language, then Java at university.'],ar:['بدأت البرمجة','لغة C كانت أول لغة، وبعدين Java بالجامعة.'],t:['C','Java']},
+ {w:'Web',en:['HTML, CSS and JavaScript','First websites, then API projects in JavaScript.'],ar:['HTML و CSS و JavaScript','أول مواقع، وبعدين مشاريع API بالـ JavaScript.'],t:['HTML','CSS','JavaScript']},
+ {w:'React',en:['React and Node.js','Came back to JavaScript after a break and built several projects with React and Node.js.'],ar:['React و Node.js','رجعت للـ JavaScript بعد انقطاع وبنيت أكثر من مشروع بـ React و Node.js.'],t:['React','Node.js']},
+ {w:'MERN',en:['MERN stack','Full apps with MongoDB, Express, React and Node.js, including mern-estate and mern-auth on GitHub.'],ar:['MERN stack','تطبيقات كاملة بـ MongoDB و Express و React و Node.js، منها mern-estate و mern-auth على GitHub.'],t:['MongoDB','Express']},
+ {w:'.NET',en:['ASP.NET Core training','Six months of training at Future Advance in Amman. This is where I moved to C# and ASP.NET Core.'],ar:['تدريب ASP.NET Core','ست شهور تدريب في Future Advance بعمّان. من هون انتقلت لـ C# و ASP.NET Core.'],t:['C#','ASP.NET Core','SQL Server']},
+ {w:'KIShop',en:['Knowledge Academy','Course where I built KIShop, a full online store. Also earned their UX/UI certificate (70 hours).'],ar:['أكاديمية Knowledge','دورة بنيت فيها KIShop، متجر إلكتروني كامل. وأخذت كمان شهادة UX/UI عندهم (70 ساعة).'],t:['KIShop','UX/UI']},
+ {w:'Now',now:1,en:['Master\'s, and building for businesses','Master\'s in Software Engineering at Al-Zaytoonah University, while building websites, stores and AI agents for clients.'],ar:['ماجستير، وشغل للبزنس','ماجستير هندسة برمجيات بجامعة الزيتونة، وبنفس الوقت ببني مواقع ومتاجر ومساعدين ذكاء اصطناعي للزباين.'],t:['M.Sc. Software Engineering','Meta Generative AI certificate (2025)']}];
+const STACK=[
+ {en:'Websites and apps',ar:'المواقع والتطبيقات',t:['React','Tailwind CSS','JavaScript','HTML & CSS','Responsive design']},
+ {en:'Backend',ar:'Backend',t:['C#','ASP.NET Core Web API','Entity Framework Core','Node.js & Express','Mapster']},
+ {en:'Data and security',ar:'البيانات والأمان',t:['SQL Server','MongoDB','ASP.NET Core Identity','JWT and roles']},
+ {en:'Payments and integrations',ar:'الدفع والتكاملات',t:['Stripe','Email (SMTP)','WhatsApp links','Arabic / English']},
+ {en:'AI and cloud',ar:'ذكاء اصطناعي وكلاود',t:['AI agents','Generative AI','Hosting & SSL','Domains & DNS']},
+ {en:'Workflow',ar:'طريقة الشغل',t:['Git & GitHub','Postman','UX/UI design','Three-layer architecture']}];
+function renderLists(){
+  $('#svc').innerHTML=SVC.map(s=>{const [h,p,ul,pr]=s[lang];return `<article class="sv"><div><h3><svg aria-hidden="true"><use href="#i-${s.i}"/></svg>${esc(h)}</h3><p>${esc(p)}</p><div class="proof">${pr}</div></div><ul>${ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`}).join('');
+  $('#steps').innerHTML=STEPS[lang].map(([h,p],i)=>`<div class="step"><b>${i+1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  $('#kiFeatures').innerHTML=FEAT[lang].map(f=>`<li>${esc(f)}</li>`).join('');
+  $('#projects').innerHTML=PROJ.map(p=>`<article class="card">${p.th}<div class="body"><h3>${esc(p.n)}</h3><p>${esc(p[lang])}</p>${p.u?`<a class="more" href="${p.u}"><span>${lang==='ar'?'الكود على GitHub':'View on GitHub'}</span> <svg class="arr" aria-hidden="true"><use href="#i-arr"/></svg></a>`:`<span class="priv">${lang==='ar'?'المستودع خاص':'Private repository'}</span>`}<div class="chips">${p.t.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+  $('#tl').innerHTML=TL.map(x=>`<div class="ti${x.now?' now':''}"><div class="when">${x.now&&lang==='ar'?'هلأ':esc(x.w)}</div><h3>${esc(x[lang][0])}</h3><p>${esc(x[lang][1])}</p><div class="chips">${x.t.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>`).join('');
+  $('#stackgrid').innerHTML=STACK.map(g=>`<div class="sg"><h3>${esc(g[lang])}</h3><div class="chips">${g.t.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>`).join('');
+}
+
+const CATS=[{id:1,en:'Electronics',ar:'إلكترونيات'},{id:2,en:'Accessories',ar:'إكسسوارات'},{id:3,en:'Home',ar:'المنزل'}];
+const SEED=[
+ {id:1,c:1,p:59.99,q:24,r:4.6,img:'earbuds.webp',en:['Wireless Earbuds','Bluetooth 5.3 earbuds with charging case.'],ar:['سماعات لاسلكية','سماعات بلوتوث 5.3 مع علبة شحن.']},
+ {id:2,c:1,p:189,q:6,r:4.8,img:'watch.webp',en:['Smart Watch','AMOLED fitness watch with GPS.'],ar:['ساعة ذكية','ساعة رياضية بشاشة AMOLED و GPS.']},
+ {id:3,c:2,p:24.5,q:40,r:4.2,img:'backpack.webp',en:['Laptop Backpack','Water resistant, fits 15.6 inch laptops.'],ar:['حقيبة لابتوب','مقاومة للماء، بتتسع لابتوب 15.6 إنش.']},
+ {id:4,c:2,p:12,q:0,r:3.9,img:'cable.webp',en:['USB-C Cable','Braided 2 m fast charging cable.'],ar:['كيبل USB-C','كيبل شحن سريع مجدول 2 متر.']},
+ {id:5,c:3,p:79,q:11,r:4.4,img:'lamp.webp',en:['Desk Lamp','Dimmable LED lamp with USB port.'],ar:['لمبة مكتب','لمبة LED قابلة للتعتيم مع منفذ USB.']},
+ {id:6,c:3,p:35,q:18,r:4.1,img:'kettle.webp',en:['Electric Kettle','1.7 L stainless steel kettle.'],ar:['غلاية كهربائية','غلاية ستانلس 1.7 لتر.']}];
+const USER={id:'a3f1c2d4-1001',email:'demo@kishop.dev',pass:'Demo@1234',userName:'demo'};
+let st;const reset=()=>{st={products:SEED.map(p=>({...p})),cart:[],token:null,refresh:null,orders:0}};reset();
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const rnd=n=>Array.from({length:n},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[Math.random()*36|0]).join('');
+const tr=p=>['en','ar'].map(l=>({language:l,name:p[l][0],description:p[l][1]}));
+const L=q=>q.lang==='ar'?'ar':'en';
+const okMsg=q=>L(q)==='ar'?'تمت العملية بنجاح':'Success';
+const prodOut=(p,l,det)=>{const o={id:p.id,name:p[l][0],price:p.p};if(det)o.description=p[l][1];Object.assign(o,{quantity:p.q,rate:p.r,mainImage:`/images/${p.img}`,categoryId:p.c,category:{id:p.c,status:'Active'},translations:tr(p)});return o};
+const R=(status,body,trace)=>({status,body,trace});
+const unauth=()=>R(401,null,[['JwtBearerHandler.Authenticate',3]]);
+const isAuth=h=>h.auth&&st.token&&h.auth===st.token;
+
+const EPS=[
+{id:'login',m:'POST',path:'/Api/auth/Account/Login',body:{email:'demo@kishop.dev',password:'Demo@1234'},
+ en:'Sign in with ASP.NET Core Identity. Returns a JWT access token and a refresh token.',ar:'تسجيل دخول عبر ASP.NET Core Identity. بيرجّع JWT وتوكن تحديث.',
+ run(q,b){const t=[['AccountController.Login',2],['AuthenticationService.LoginAsync',4],['UserManager.FindByEmailAsync',9],['SignInManager.CheckPasswordSignInAsync',14]];
+  if(!b||(b.email||'').toLowerCase()!==USER.email)return R(400,{success:false,message:'Invalid Email',errors:null,accessToken:null,refreshToken:null},t.slice(0,3));
+  if(b.password!==USER.pass)return R(400,{success:false,message:'Invalid Password',errors:null,accessToken:null,refreshToken:null},t);
+  const now=Math.floor(Date.now()/1000);
+  st.token=b64({alg:'HS256',typ:'JWT'})+'.'+b64({nameid:USER.id,unique_name:USER.userName,email:USER.email,role:'User',exp:now+1800,iss:'KIShop'})+'.demo-'+rnd(16);
+  st.refresh=rnd(44);$('#useTok').checked=true;
+  return R(200,{success:true,message:'Login successfully',errors:null,accessToken:st.token,refreshToken:st.refresh},t.concat([['TokenService.GenerateAccessToken',5]]))}},
+{id:'register',m:'POST',path:'/Api/auth/Account/Register',body:{email:'new.user@example.com',password:'Pass@1234',userName:'newuser',fullName:'New User',phoneNumber:'0790000000'},
+ en:'Create an account. Identity validates the password policy and sends a confirmation email.',ar:'إنشاء حساب. Identity بيفحص سياسة كلمة السر وبيبعت إيميل تأكيد.',
+ run(q,b){const t=[['AccountController.Register',2],['AuthenticationService.RegisterAsync',4],['UserManager.CreateAsync',22]];
+  const e=[];const pw=(b&&b.password)||'';
+  if(pw.length<6)e.push('Passwords must be at least 6 characters.');
+  if(!/[A-Z]/.test(pw))e.push("Passwords must have at least one uppercase ('A'-'Z').");
+  if(!/[^a-zA-Z0-9]/.test(pw))e.push('Passwords must have at least one non alphanumeric character.');
+  if(b&&(b.email||'').toLowerCase()===USER.email)e.push(`Username '${USER.userName}' is already taken.`);
+  if(e.length)return R(400,{success:false,message:'User creation failed',errors:e},t);
+  return R(200,{success:true,message:'Success',errors:null},t.concat([['UserManager.AddToRoleAsync("User")',6],['EmailSender.SendEmailAsync',35]]))}},
+{id:'products',m:'GET',path:'/api/Products',q:{lang:'en',page:'1',limit:'3',search:'',categoryId:'',minPrice:'',maxPrice:'',sortBy:'rate',asc:'false'},
+ en:'Public catalog with paging, search, category and price filters, and sorting by price, name or rate.',ar:'الكتالوج العام مع تقسيم صفحات وبحث وفلترة بالتصنيف والسعر، وترتيب بالسعر أو الاسم أو التقييم.',
+ run(q){const l=L(q);let a=st.products.slice();
+  if(q.search)a=a.filter(p=>p[l][0].toLowerCase().includes(q.search.toLowerCase())||p[l][1].toLowerCase().includes(q.search.toLowerCase()));
+  if(q.categoryId)a=a.filter(p=>p.c==+q.categoryId);
+  if(q.minPrice)a=a.filter(p=>p.p>=+q.minPrice);if(q.maxPrice)a=a.filter(p=>p.p<=+q.maxPrice);
+  const s=(q.sortBy||'').toLowerCase(),asc=q.asc!=='false',k={price:p=>p.p,name:p=>p[l][0],rate:p=>p.r}[s];
+  if(k)a.sort((x,y)=>(k(x)>k(y)?1:k(x)<k(y)?-1:0)*(asc?1:-1));
+  const page=Math.max(1,+q.page||1),limit=Math.max(1,+q.limit||3);
+  return R(200,{message:okMsg(q),response:{totalCount:a.length,page,limit,data:a.slice((page-1)*limit,page*limit).map(p=>prodOut(p,l))}},
+  [['ProductsController.GetAll',2],['ProductService.GetAllProductsForUser',5],['ProductRepository.Query (IQueryable)',3],['EF Core → SQL Server',18],['Mapster: Product → ProductUserResponse',4]])}},
+{id:'product',m:'GET',path:'/api/Products/{id}',pp:{id:'2'},q:{lang:'en'},
+ en:'One product with its description in the requested language.',ar:'منتج واحد مع وصفه باللغة المطلوبة.',
+ run(q,b,pp){const p=st.products.find(x=>x.id==+pp.id);const t=[['ProductsController.index',2],['ProductService.GetAllProductsDetailsForUser',4],['EF Core → SQL Server',11]];
+  if(!p)return R(404,{statusCode:404,message:'Product not found',stakeTrace:null},t.concat([['GlobalExceptionHandling (middleware)',1]]));
+  return R(200,{message:okMsg(q),response:prodOut(p,L(q),true)},t.concat([['Mapster: Product → ProductUserDetails',3]]))}},
+{id:'cats',m:'GET',path:'/api/Categories',q:{lang:'en'},
+ en:'Categories with names resolved from the translation table.',ar:'التصنيفات مع أسمائها من جدول الترجمة.',
+ run(q){const l=L(q);return R(200,{message:okMsg(q),response:CATS.map(c=>({id:c.id,name:c[l]}))},[['CategoriesController.index',2],['CategoryService.GetAllCategoriesForUser',4],['EF Core → SQL Server',9],['Mapster with MapContext lang',2]])}},
+{id:'addcart',m:'POST',path:'/api/Carts',auth:1,body:{productId:2,count:1},
+ en:'Add a product to the signed-in user\'s cart. Checks stock first.',ar:'إضافة منتج لسلة المستخدم. بيفحص المخزون أول.',
+ run(q,b,pp,h){if(!isAuth(h))return unauth();const t=[['JwtBearerHandler.Authenticate',3],['CartsController.AddToCart',2],['CartService.AddToCartAsync',4],['ProductRepository + CartRepository',12]];
+  const p=st.products.find(x=>x.id==+(b&&b.productId));const n=Math.max(1,+(b&&b.count)||1);
+  if(!p)return R(200,{success:false,message:'Product Not Found',errors:null},t);
+  const it=st.cart.find(i=>i.id===p.id);if((it?it.n:0)+n>p.q)return R(200,{success:false,message:'Not enough stock',errors:null},t);
+  it?it.n+=n:st.cart.push({id:p.id,n});return R(200,{success:true,message:'Product Added successfully',errors:null},t)}},
+{id:'cart',m:'GET',path:'/api/Carts',auth:1,
+ en:'The signed-in user\'s cart with line totals and the cart total.',ar:'سلة المستخدم مع مجموع كل سطر ومجموع السلة.',
+ run(q,b,pp,h){if(!isAuth(h))return unauth();const items=st.cart.map(i=>{const p=st.products.find(x=>x.id===i.id);return{productId:p.id,productName:p.en[0],count:i.n,price:p.p,totalPrice:+(p.p*i.n).toFixed(2)}});
+  return R(200,{items,cartTotal:+items.reduce((s,i)=>s+i.totalPrice,0).toFixed(2)},[['JwtBearerHandler.Authenticate',3],['CartsController.Index',2],['CartService.GetUserCartAsync',4],['CartRepository (Include Product)',10]])}},
+{id:'qty',m:'PATCH',path:'/api/Carts/{productId}',auth:1,pp:{productId:'2'},body:{count:2},
+ en:'Change the quantity of one cart line. A count of 0 removes it.',ar:'تعديل كمية منتج بالسلة. الكمية 0 بتشيله.',
+ run(q,b,pp,h){if(!isAuth(h))return unauth();const t=[['JwtBearerHandler.Authenticate',3],['CartsController.UpdateQuantity',2],['CartService.UpdateQuantityAsync',8]];
+  const it=st.cart.find(i=>i.id==+pp.productId);if(!it)return R(400,{success:false,message:'Item not found in cart',errors:null},t);
+  const n=+(b&&b.count);const p=st.products.find(x=>x.id===it.id);
+  if(n<=0){st.cart=st.cart.filter(i=>i!==it);return R(200,{success:true,message:'Item removed from cart',errors:null},t)}
+  if(n>p.q)return R(400,{success:false,message:'Not enough stock',errors:null},t);
+  it.n=n;return R(200,{success:true,message:'Quantity updated successfully',errors:null},t)}},
+{id:'checkout',m:'POST',path:'/api/Checkouts',auth:1,body:{paymentMethod:'visa'},
+ en:'Create an order from the cart. "visa" opens a Stripe Checkout session, "cash" places the order directly.',ar:'إنشاء طلب من السلة. "visa" بيفتح جلسة Stripe Checkout، و "cash" بيسجل الطلب مباشرة.',
+ run(q,b,pp,h){if(!isAuth(h))return unauth();const t=[['JwtBearerHandler.Authenticate',3],['CheckoutsController.Payment',2],['CheckoutService.ProcessPaymentAsync',6],['CartRepository + stock check',9]];
+  const m=b&&b.paymentMethod;if(!st.cart.length)return R(400,{success:false,message:'Cart is empty.',errors:null,url:null,paymentId:null},t);
+  if(m==='cash'){st.cart=[];st.orders++;return R(200,{success:true,message:'Cash order placed.',errors:null,url:null,paymentId:null},t.concat([['OrderRepository.AddAsync',12]]))}
+  if(m==='visa')return R(200,{success:true,message:'Payment session created.',errors:null,url:'https://checkout.stripe.com/c/pay/cs_test_'+rnd(24),paymentId:null},t.concat([['OrderRepository.AddAsync',12],['Stripe SessionService.CreateAsync',140]]));
+  return R(400,{type:'https://tools.ietf.org/html/rfc9110#section-15.5.1',title:'One or more validation errors occurred.',status:400,errors:{'$.paymentMethod':['The JSON value could not be converted to PaymentMethodEnum. Use "cash" or "visa".']}},t.slice(0,2))}},
+{id:'review',m:'POST',path:'/api/Products/{productId}/reviews',auth:1,pp:{productId:'2'},body:{rating:5,comment:'Great battery life.'},
+ en:'Leave a review. Model validation runs first, then the rule that only buyers with a delivered order can review.',ar:'إضافة تقييم. بيتفحص الـ model أول، وبعدين القاعدة: بس اللي وصله طلب بقدر يقيّم.',
+ run(q,b,pp,h){if(!isAuth(h))return unauth();const e={};
+  if(!(b&&b.rating>=1&&b.rating<=5))e.Rating=['The field Rating must be between 1 and 5.'];
+  if(!(b&&typeof b.comment==='string'&&b.comment.length>=5))e.Comment=["The field Comment must be a string or array type with a minimum length of '5'."];
+  if(Object.keys(e).length)return R(400,{type:'https://tools.ietf.org/html/rfc9110#section-15.5.1',title:'One or more validation errors occurred.',status:400,errors:e},[['ModelStateInvalidFilter',1]]);
+  return R(400,{message:'You can only review products you have received'},[['JwtBearerHandler.Authenticate',3],['ProductsController.AddReview',2],['ReviewService.AddReviewAsync',4],['OrderRepository: delivered order for this product?',11]])}}
+];
+
+
+const GROUPS=[['Auth',['login','register']],['Products',['products','product','review']],['Categories',['cats']],['Cart',['addcart','cart','qty']],['Checkout',['checkout']]];
+let cur=EPS.find(e=>e.id==='products');
+function epBtn(e){return `<button class="ep" data-ep="${e.id}" aria-pressed="${e===cur}"><span class="m ${e.m}">${e.m}</span><span class="p">${esc(e.path.replace(/^\/(Api|api)/,''))}</span>${e.auth?'<svg class="lock"><use href="#i-lock"/></svg>':''}</button>`}
+function readFields(){const pp={},q={};document.querySelectorAll('#fields [data-k]').forEach(i=>{(i.dataset.t==='pp'?pp:q)[i.dataset.k]=i.value.trim()});return{pp,q}}
+function buildUrl(){const v=readFields();const p=cur.path.replace(/\{(\w+)\}/g,(_,k)=>encodeURIComponent(v.pp[k]||''));const qs=Object.entries(v.q).filter(([,x])=>x!=='').map(([k,x])=>`${k}=${encodeURIComponent(x)}`).join('&');return p+(qs?'?'+qs:'')}
+function setTab(group,attr,name){document.querySelectorAll(`#${group} .tab`).forEach(t=>t.setAttribute('aria-selected',t.dataset.t===name));document.querySelectorAll(`[data-${attr}]`).forEach(p=>p.hidden=p.dataset[attr]!==name)}
+function sel(t,k,opts,v){return `<select data-t="${t}" data-k="${k}">${opts.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`}
+function renderEp(){
+  $('#eps').innerHTML=GROUPS.map(([g,ids])=>`<div class="grp"><div>${g}</div>${ids.map(id=>epBtn(EPS.find(e=>e.id===id))).join('')}</div>`).join('');
+  $('#epDesc').textContent=cur[lang]||cur.en;
+  const f=[...Object.entries(cur.pp||{}).map(([k,v])=>['pp',k,v]),...Object.entries(cur.q||{}).map(([k,v])=>['q',k,v])];
+  $('#fields').innerHTML=f.length?`<div class="kv">${f.map(([t,k,v])=>`<div class="key">${t==='pp'?'{'+k+'}':k}</div><div class="val">${
+    k==='lang'?sel(t,k,['en','ar'],lang):k==='sortBy'?sel(t,k,['','price','name','rate'],v):k==='asc'?sel(t,k,['true','false'],v):
+    `<input data-t="${t}" data-k="${k}" value="${esc(v)}" placeholder="—" aria-label="${k}">`}</div>`).join('')}</div>`:`<p class="empty">${lang==='ar'?'ما في parameters لهاد الـ endpoint.':'No parameters for this endpoint.'}</p>`;
+  if($('#body').dataset.ep!==cur.id){$('#body').value=cur.body?JSON.stringify(cur.body,null,2):'';$('#body').dataset.ep=cur.id}
+  document.querySelector('#reqTabs [data-t=body]').innerHTML='Body'+(cur.body?'':'<span class="n">none</span>');
+  document.querySelector('#reqTabs [data-t=auth]').innerHTML='Auth'+(cur.auth?'<span class="n">required</span>':'');
+  updUrl();
+}
+function updUrl(){$('#url').innerHTML=`<span class="m ${cur.m}">${cur.m}</span><span><span class="host">{{kishop}}</span>${esc(buildUrl())}</span>`}
+function updTok(){$('#tok').textContent=st.token?st.token:(lang==='ar'?'ما في توكن لسا.':'No token yet.')}
+$('#eps').addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(!b)return;cur=EPS.find(x=>x.id===b.dataset.ep);renderEp();setTab('reqTabs','p',cur.body?'body':(cur.pp||cur.q)?'params':cur.auth?'auth':'params')});
+$('#fields').addEventListener('input',updUrl);$('#fields').addEventListener('change',updUrl);
+$('#reqTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setTab('reqTabs','p',t.dataset.t)});
+$('#resTabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setTab('resTabs','r',t.dataset.t)});
+
+function hl(json){return esc(json).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false|null)\b|-?\b\d+(?:\.\d+)?\b/g,(m,s,colon,bl)=>s?(colon?`<span class="k">${s}</span>${colon}`:`<span class="s">${s}</span>`):bl?`<span class="b">${m}</span>`:`<span class="n">${m}</span>`)}
+const STXT={200:'200 OK',400:'400 Bad Request',401:'401 Unauthorized',404:'404 Not Found'};
+function send(){
+  let body=null;if(cur.body){try{body=JSON.parse($('#body').value||'{}')}catch(err){show(R(400,{type:'https://tools.ietf.org/html/rfc9110#section-15.5.1',title:'One or more validation errors occurred.',status:400,errors:{'$':['The request body is not valid JSON. '+err.message]}},[['System.Text.Json deserializer',1]]),2);return}}
+  const v=readFields();const h={auth:$('#useTok').checked?st.token:null};
+  const btn=$('#send');btn.disabled=true;$('#out').innerHTML='<span class="c">Sending…</span>';
+  const res=cur.run(v.q,body,v.pp,h);const ms=res.trace.reduce((s,t)=>s+t[1],0)+(Math.random()*12|0);
+  setTimeout(()=>{show(res,ms);btn.disabled=false},Math.min(600,120+ms))}
+function show(res,ms){
+  const s=$('#st');s.textContent=STXT[res.status]||res.status;s.className='status '+(res.status<300?'ok':'bad');
+  const txt=res.body===null?'':JSON.stringify(res.body,null,2);
+  $('#ms').textContent=ms+' ms';$('#sz').textContent=(new Blob([txt]).size/1024).toFixed(2)+' KB';
+  $('#out').innerHTML=res.body===null?'<span class="c">// empty body</span>':hl(txt);
+  const H=[['content-type',res.body===null?'—':(res.body.title?'application/problem+json':'application/json')+'; charset=utf-8'],['date',new Date().toUTCString()],['server','Kestrel'],['x-request-id',rnd(8)+'-'+rnd(4)+'-'+rnd(12)]];
+  if(res.status===401)H.push(['www-authenticate','Bearer']);
+  $('#hdrs').innerHTML=H.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  const tot=res.trace.reduce((a,t)=>a+t[1],0);let off=0;
+  $('#trace').innerHTML=res.trace.map(([n,t])=>{const h=`<div class="t"><span>${esc(n)}</span><em>${t} ms</em><i><b style="inset-inline-start:${off/tot*100}%;width:${Math.max(1.5,t/tot*100)}%"></b></i></div>`;off+=t;return h}).join('');
+  updTok();
+}
+$('#send').addEventListener('click',send);
+$('#reset').addEventListener('click',()=>{reset();$('#useTok').checked=false;updTok();$('#out').innerHTML='<span class="c">// demo data reset</span>';$('#st').textContent='';$('#st').className='status';$('#ms').textContent='';$('#sz').textContent='';$('#trace').innerHTML='';$('#hdrs').innerHTML=''});
+$('#curl').addEventListener('click',async()=>{
+  const lines=[`curl -X ${cur.m} "$KISHOP_URL${buildUrl()}"`];
+  if(cur.auth)lines.push(`  -H "Authorization: Bearer ${st.token||'$TOKEN'}"`);
+  if(cur.body)lines.push(`  -H "Content-Type: application/json"`,`  -d '${$('#body').value.replace(/\s*\n\s*/g,' ')}'`);
+  const txt=lines.join(' \\\n');const b=$('#curl'),o=b.textContent;
+  try{await navigator.clipboard.writeText(txt);b.textContent=lang==='ar'?'انتسخ':'Copied'}catch(e){$('#out').textContent=txt;setTab('resTabs','r','rbody');b.textContent=lang==='ar'?'شوفه بالرد':'Shown in response'}
+  setTimeout(()=>b.textContent=o,1600)});
+
+applyLang();
+setTab('reqTabs','p','params');setTab('resTabs','r','rbody');
+show(cur.run({lang:'en',page:'1',limit:'3',sortBy:'rate',asc:'false'}),31);
+}
+</script>
+</body>
+</html>
