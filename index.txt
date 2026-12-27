@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#09090b;--s1:#111113;--s2:#18181b;--s3:#1f1f23;--line:#27272a;--line2:#3f3f46;--ink:#fafafa;--ink2:#d4d4d8;--mute:#a1a1aa;--dim:#8a8a93;--em:#10b981;--mint:#34d399;--em-bg:rgba(16,185,129,.1);--red:#f87171;--amber:#fbbf24;--sky:#38bdf8;--sans:Geist,Inter,system-ui,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1);--mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace}
+:root{color-scheme:dark;--bg:#09090b;--s1:#111113;--s2:#18181b;--s3:#1f1f23;--line:#27272a;--line2:#3f3f46;--ink:#fafafa;--ink2:#d4d4d8;--mute:#a1a1aa;--dim:#8a8a93;--em:#10b981;--mint:#34d399;--em-bg:rgba(16,185,129,.1);--deep:#06140e;--rg:linear-gradient(100deg,#a7f3d0,#34d399 50%,#10b981);--net:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg stroke='%2310b981' stroke-width='.8' stroke-opacity='.4' fill='none'%3E%3Cpath d='M20 30L96 64L170 22L240 70M96 64L70 150L150 128L170 22M150 128L228 168L240 70M70 150L36 226L130 238L150 128M130 238L210 250L228 168M20 30L36 226'/%3E%3C/g%3E%3Cg fill='%2334d399' fill-opacity='.7'%3E%3Ccircle cx='20' cy='30' r='2.2'/%3E%3Ccircle cx='96' cy='64' r='2.6'/%3E%3Ccircle cx='170' cy='22' r='2'/%3E%3Ccircle cx='240' cy='70' r='2.4'/%3E%3Ccircle cx='70' cy='150' r='2'/%3E%3Ccircle cx='150' cy='128' r='2.8'/%3E%3Ccircle cx='228' cy='168' r='2.2'/%3E%3Ccircle cx='36' cy='226' r='2.4'/%3E%3Ccircle cx='130' cy='238' r='2'/%3E%3Ccircle cx='210' cy='250' r='1.8'/%3E%3C/g%3E%3C/svg%3E");--red:#f87171;--amber:#fbbf24;--sky:#38bdf8;--sans:Geist,Inter,system-ui,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1);--mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace}
 html[lang=ar]{--sans:"IBM Plex Sans Arabic",Geist,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -56,11 +56,11 @@ nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0);background-size:24px 24px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:var(--net),radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0);background-size:260px 260px,24px 24px;opacity:.55;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(56px,9vw,112px)}
 @media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(36px,5.2vw,56px)}
-.hero h1 em{font-style:normal;color:var(--mint)}
+.hero h1 em{font-style:normal;color:var(--mint);background:var(--rg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:54ch;margin:20px 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
@@ -108,7 +108,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 .layer b{font:500 13px var(--mono);color:var(--ink);direction:ltr}
 .layer span{font:12px var(--mono);color:var(--dim);text-align:end;direction:ltr}
 .layer div{grid-column:1/-1;color:var(--mute);font-size:13.5px}
-.prods{display:grid;gap:16px}
+.prodlist{display:grid;gap:16px}
 .pd{margin-bottom:0}
 .pd h3 .badge.soon{color:var(--mute);background:var(--s2);border-color:var(--line2)}
 .pd .price{font:600 15px var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -136,6 +136,9 @@ html[dir=rtl] .arr,html[dir=rtl] .btn svg:has(use[href="#i-arr"]){transform:scal
 .t-gstore{background:#0b0b0b;display:flex;align-items:flex-end;justify-content:space-between;padding:16px 18px}
 .t-gstore b{font:700 54px/0.85 "Barlow Condensed",sans-serif;color:#e8ff2a;letter-spacing:.01em}
 .t-gstore span{font:700 13px "Barlow Condensed",sans-serif;color:#0b0b0b;background:#e8ff2a;padding:3px 8px;align-self:flex-start}
+.t-jawna{background:radial-gradient(ellipse 90% 90% at 80% 10%,#0f3b2a,transparent 70%),var(--deep);display:flex;align-items:flex-end;justify-content:space-between;padding:16px 18px}
+.t-jawna b{font:700 46px/1 var(--sans);color:#fff}
+.t-jawna span{font:600 12px var(--sans);color:var(--bg);background:var(--rg);border-radius:6px;padding:3px 8px;align-self:flex-start}
 .t-code{background:#0c0c0e;padding:14px 16px;font:12px/1.7 var(--mono);color:var(--mute);direction:ltr;text-align:left;white-space:pre}
 
 /* playground */
@@ -206,7 +209,7 @@ textarea:focus,.kv input:focus{outline:none}
 .ghost:hover{color:var(--ink);border-color:var(--line2)}
 
 
-.contact{border:1px solid var(--line);border-radius:18px;background:var(--s1);padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact{border:1px solid var(--line);border-radius:18px;background:linear-gradient(rgba(17,17,19,.9),rgba(17,17,19,.9)),var(--net) 0 0/260px 260px,var(--s1);padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .contact h2{font-size:clamp(28px,3.6vw,40px);max-width:18ch}
 .contact p{color:var(--mute);margin:12px 0 0;max-width:46ch}
 footer{border-top:1px solid var(--line)}
@@ -381,11 +384,11 @@ html[dir=rtl] .card a.more span,html[dir=rtl] footer .wrap a,html[dir=rtl] .sv .
   <div class="steps" id="steps"></div>
 </div></section>
 <section id="products" class="sep"><div class="wrap">
-  <div class="sh"><h2 data-i="prTitle">My products</h2><p data-i="prLead">Ready-made Notion templates I designed and sell. Each one is a small data system: databases, relations and formulas that do the counting for you.</p></div>
-  <div class="prods" id="prods"></div>
+  <div class="sh"><h2 data-i="prTitle">My products</h2><p data-i="prLead">Ready-made Notion templates I design and sell. Each one is a small data system: databases, relations and formulas that do the counting for you.</p></div>
+  <div class="prodlist" id="prods"></div>
 </div></section>
 <section id="work" class="alt"><div class="wrap">
-  <div class="sh"><h2 data-i="wTitle">Projects I've built</h2><p data-i="wLead">Real code you can open on GitHub. KIShop is the full online store I'm turning into a ready-to-sell product.</p></div>
+  <div class="sh"><h2 data-i="wTitle">Projects I've built</h2><p data-i="wLead">Real code you can open on GitHub. KIShop is the full online store I'm turning into a ready-to-sell product, with Jawna as its storefront.</p></div>
 
   <article class="feat">
     <div class="txt">
@@ -398,6 +401,7 @@ html[dir=rtl] .card a.more span,html[dir=rtl] footer .wrap a,html[dir=rtl] .sv .
       </div>
     </div>
     <div class="vis" aria-label="KIShop layers">
+      <div class="layer"><b>Jawna</b><span>React</span><div data-i="l0">The storefront customers use, built with React, Tailwind CSS, Framer Motion and TanStack Query, connected to the KIShop API</div></div>
       <div class="layer"><b>KIShop.PL</b><span>Web API</span><div data-i="l1">Controllers for customers, admins and accounts, JWT login, Arabic and English, one error format</div></div>
       <div class="layer"><b>KIShop.BLL</b><span>Services</span><div data-i="l2">Business rules for login, cart, checkout, orders, reviews and files</div></div>
       <div class="layer"><b>KIShop.DAL</b><span>EF Core</span><div data-i="l3">Database access, repositories, translated product and category tables</div></div>
@@ -495,7 +499,7 @@ m1:'مواقع <b>عربي</b> وإنجليزي',m2:'<b>ويب، ذكاء اصط
 exTag:'مثال',exStore:'متجرك',exOrder:'اطلب هلأ',exH:'وصل جديد، توصيل لكل الأردن',exP:'ادفع بالبطاقة أو كاش عند الاستلام.',exP1:'ساعة ذكية',exP2:'لمبة مكتب',exP3:'سماعات',exBot:'مساعد المتجر',exOnline:'متصل',
 exM1:'بتوصلوا عالزرقا؟',exM2:'أكيد، خلال يوم أو يومين. أثبتلك طلب الساعة الذكية؟',exM3:'آه لو سمحت',
 svEy:'الخدمات',svTitle:'شو بقدر أعملك',svLead:'ابدأ بإشي صغير زي صفحة أو رابط واتساب، وبعدين كبّرها لمتجر كامل أو مساعد ذكي لما تحتاج.',
-wEy:'الأعمال',wTitle:'مشاريع بنيتها',wLead:'كود حقيقي بتقدر تفتحه على GitHub. KIShop متجر كامل عم بحوّله لمنتج جاهز للبيع.',
+wEy:'الأعمال',wTitle:'مشاريع بنيتها',wLead:'كود حقيقي بتقدر تفتحه على GitHub. KIShop متجر كامل عم بحوّله لمنتج جاهز للبيع، وجونة هي واجهته.',l0:'الواجهة اللي بيستخدمها الزبون، مبنية بـ React و Tailwind CSS و Framer Motion و TanStack Query، ومربوطة على الـ API تبع KIShop',
 fTag:'متجر إلكتروني',fDesc:'متجر إلكتروني كامل: حسابات للزباين، كتالوج منتجات بالعربي والإنجليزي، سلة، دفع بالبطاقة عن طريق Stripe أو كاش عند الاستلام، تتبع الطلبات، ولوحة Admin لإدارته. الـ Backend مبني بـ ASP.NET Core و SQL Server بثلاث طبقات مرتبة.',
 fTry:'جرّب الـ API تبعه',fCode:'الكود',
 l1:'Controllers للزباين والأدمن والحسابات، تسجيل دخول JWT، عربي وإنجليزي، شكل موحّد للأخطاء',
@@ -541,6 +545,7 @@ const STEPS={en:[['Talk','You tell me about your business and what you want more
 const FEAT={en:['Customer accounts with email confirmation and password reset','Products and categories in Arabic and English','Search, price filters, sorting and pages','Cart that checks stock','Card payment with Stripe, or cash on delivery','Order status from pending to delivered','Reviews only from buyers who received the order','Admin area for products, categories, orders and users','Secure login with JWT and user roles'],
  ar:['حسابات زباين مع تأكيد الإيميل واستعادة كلمة السر','منتجات وتصنيفات بالعربي والإنجليزي','بحث وفلترة بالسعر وترتيب وصفحات','سلة بتفحص المخزون','دفع بالبطاقة عن طريق Stripe أو كاش عند الاستلام','حالة الطلب من قيد الانتظار للتوصيل','التقييم بس لمين وصله الطلب','لوحة Admin للمنتجات والتصنيفات والطلبات والمستخدمين','تسجيل دخول آمن بـ JWT وصلاحيات']};
 const PROJ=[
+ {n:'Jawna · جونة',th:'<div class="thumb t-jawna"><b>جونة</b><span>React</span></div>',en:'The React storefront for KIShop: product pages, cart and checkout on top of the KIShop API, with smooth motion and a dark mode that remembers your choice.',ar:'واجهة متجر KIShop مبنية بـ React: صفحات منتجات وسلة ودفع فوق الـ API تبع KIShop، مع حركات ناعمة ووضع ليلي بيتذكر اختيارك.',t:['React','Tailwind CSS','Framer Motion','TanStack Query']},
  {n:'GStore',th:'<div class="thumb t-gstore"><b>GSTORE</b><span>AR / EN</span></div>',en:'Bilingual Arabic and English storefront for performance wearables, with an admin panel and a bold editorial look.',ar:'متجر بلغتين عربي وإنجليزي لملابس رياضية ذكية، مع لوحة تحكم Admin وتصميم تحريري جريء.',t:['Bilingual AR/EN','Admin panel','UI design']},
  {n:'mern-estate',th:'<div class="thumb t-code"><span class="c">// routes/listing.route.js</span>\n<span class="k">router</span>.post(<span class="s">\'/create\'</span>, verifyToken,\n  createListing);\n<span class="k">router</span>.get(<span class="s">\'/get\'</span>, getListings);</div>',en:'Real estate listings web app on the MERN stack.',ar:'تطبيق ويب لإعلانات العقارات على MERN stack.',t:['MongoDB','Express','React','Node.js'],u:'https://github.com/shoaibmalik1/mern-estate'},
  {n:'mern-auth',th:'<div class="thumb t-code"><span class="c">// sign in flow</span>\n<span class="k">const</span> token = jwt.sign(\n  { id: user._id },\n  process.env.<span class="n">JWT_SECRET</span>);</div>',en:'Sign-up and login flow on the MERN stack, styled with Tailwind CSS.',ar:'نظام تسجيل وتسجيل دخول على MERN stack، مصمم بـ Tailwind CSS.',t:['MERN','JWT','Tailwind CSS'],u:'https://github.com/shoaibmalik1/mern-auth'}];
@@ -559,22 +564,7 @@ const STACK=[
  {en:'Payments and integrations',ar:'الدفع والتكاملات',t:['Stripe','Email (SMTP)','WhatsApp links','Arabic / English']},
  {en:'AI and cloud',ar:'ذكاء اصطناعي وكلاود',t:['AI agents','Generative AI','Hosting & SSL','Domains & DNS']},
  {en:'Workflow',ar:'طريقة الشغل',t:['Git & GitHub','Postman','UX/UI design','Three-layer architecture']}];
-// Paste the Gumroad product link between the quotes. While it is empty, the button opens WhatsApp instead.
-const GUMROAD_UPWORK='https://shoaibsm.gumroad.com/l/rtvyux';
 const PRODS=[
- {id:'upwork',name:'Upwork Proposal OS',price:'$7',soon:false,chips:['Notion','Relations','Rollups','Formulas'],
-  en:{solve:'Stop wasting Connects on Upwork. Check a client in 30 seconds, track every proposal, and see which proposal texts actually win.',
-   how:[['4 linked databases','Proposals, Client Vetting, Proposal Library and Monthly Dashboard, joined by two-way relations so one entry updates everything.'],
-        ['Client Vetting Score','A formula that scores payment status, hire rate, total spent and rating, takes 10 points off per red flag, and gives a verdict.'],
-        ['Numbers that fill themselves','Rollups give each proposal text its own reply rate and win rate, and each month its Connects per win.']],
-   code:'Score ≥ 70 → Apply · 45–69 → Apply with care · < 45 → Skip',
-   note:'Works on Notion\'s free plan.'},
-  ar:{solve:'وقّف تضييع الـ Connects على Upwork. افحص العميل بـ ٣٠ ثانية، تابع كل عرض، واعرف أي نص عرض فعلاً بيجيب شغل.',
-   how:[['٤ قواعد بيانات مربوطة','العروض، فحص العملاء، مكتبة العروض، ولوحة الشهر، مربوطين بعلاقات بالاتجاهين، فإدخال واحد بحدّث الكل.'],
-        ['تقييم العميل','معادلة بتحسب التحقق من الدفع ونسبة التوظيف والمبلغ المصروف والتقييم، وبتخصم ١٠ نقاط عن كل علامة خطر، وبتعطيك القرار.'],
-        ['أرقام بتعبّي حالها','الـ Rollups بتعطي كل نص عرض نسبة الرد ونسبة الفوز تبعته، وكل شهر عدد الـ Connects لكل شغلة.']],
-   code:'Score ≥ 70 → Apply · 45–69 → Apply with care · < 45 → Skip',
-   note:'بيشتغل على خطة Notion المجانية.'}},
  {id:'sanati',name:'سنتي 2027',price:'',soon:true,chips:['Notion','Arabic RTL','Formulas'],
   en:{solve:'An Arabic year planner for 2027: set goals for each quarter, build habits, review every week and month, and follow Ramadan 1448 day by day.',
    how:[['Year in layers','Quarterly goals connected to weekly and monthly reviews, so the small steps add up to the year\'s plan.'],
@@ -589,10 +579,8 @@ const PRODS=[
 ];
 function prodBtn(p){
   const t=lang==='ar';
-  if(p.soon)return `<span class="priv">${t?'قريباً على Gumroad':'Coming soon on Gumroad'}</span>`;
-  if(GUMROAD_UPWORK)return `<a class="btn pri" href="${esc(GUMROAD_UPWORK)}" target="_blank" rel="noopener"><span>${t?'اشتريه من Gumroad':'Get it on Gumroad'}</span><svg><use href="#i-arr"/></svg></a><span class="price">${esc(p.price)}</span>`;
-  const m=encodeURIComponent(t?`مرحبا شعيب، بدي أشتري ${p.name}.`:`Hi Shoaib, I'd like to buy ${p.name}.`);
-  return `<a class="btn pri" href="https://wa.me/962788830216?text=${m}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>${t?'اطلبه على واتساب':'Order on WhatsApp'}</span></a><span class="price">${esc(p.price)}</span>`;
+  if(p.soon||!p.url)return `<span class="priv">${t?'قريباً على Gumroad':'Coming soon on Gumroad'}</span>`;
+  return `<a class="btn pri" href="${esc(p.url)}" target="_blank" rel="noopener"><span>${t?'اشتريه من Gumroad':'Get it on Gumroad'}</span><svg><use href="#i-arr"/></svg></a><span class="price">${esc(p.price)}</span>`;
 }
 function renderLists(){
   $('#svc').innerHTML=SVC.map(s=>{const [h,p,ul,pr]=s[lang];return `<article class="sv"><div><h3><svg aria-hidden="true"><use href="#i-${s.i}"/></svg>${esc(h)}</h3><p>${esc(p)}</p><div class="proof">${pr}</div></div><ul>${ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`}).join('');
