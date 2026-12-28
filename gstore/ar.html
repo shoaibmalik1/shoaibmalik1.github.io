@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gstore – athlete devices store (demo)</title>
+<meta name="description" content="gstore: a bilingual storefront demo for athlete devices, designed in Figma and built as a responsive page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Josefin+Sans:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes gsUp{from{opacity:0;transform:translateY(22px)}}
+@keyframes gsIn{from{opacity:0;transform:translateX(36px) scale(.95)}}
+@keyframes gsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.gs-h1{animation:gsUp .8s ease-out both}
+.gs-pill{animation:gsUp .8s .2s ease-out both}
+.gs-hero{animation:gsIn 1s .25s ease-out both}
+.gs-float{animation:gsFloat 6s 1.3s ease-in-out infinite}
+.gs-card{transition:transform .25s ease,box-shadow .25s ease}
+.gs-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(196,143,240,.28)}
+.gs-btn{transition:transform .2s ease,filter .2s ease}
+.gs-btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.gs-banner img{transition:transform .9s ease}
+.gs-banner:hover img{transform:scale(1.05)}
+@supports (animation-timeline:view()){.gs-reveal{animation:gsUp linear both;animation-timeline:view();animation-range:entry 0% entry 45%}.gs-reveal:nth-child(3n+2){animation-range:entry 6% entry 52%}.gs-reveal:nth-child(3n){animation-range:entry 12% entry 58%}}
+@media (prefers-reduced-motion:reduce){.gs-h1,.gs-pill,.gs-hero,.gs-float,.gs-reveal{animation:none!important}.gs-card,.gs-btn,.gs-banner img{transition:none}.gs-card:hover,.gs-btn:hover,.gs-banner:hover img{transform:none}}
+</style>
+</head>
+<body>
+<div id="gs-top" dir="rtl" lang="ar" style="min-height: 100vh; background: #000; color: #f2eef5; font-family: 'Josefin Sans', 'Cairo', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+
+<header style="background: #3d254a; position: sticky; top: 0; z-index: 5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 6px clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap">
+<button type="button" data-act="goTop" style="background: none; border: 0; color: #c8d61a; cursor: pointer; padding: 0; min-height: 44px; font-family: 'Yeseva One', serif; font-size: 24px">gstore</button>
+<nav aria-label="التنقل" style="display: flex; flex-wrap: wrap; gap: 2px; flex: 1 1 auto; justify-content: flex-end">
+
+<button type="button" data-act="n.go" data-ix="0" style="background: none; border: 0; color: #5ec8d8; cursor: pointer; padding: 8px 10px; min-height: 44px; font: 500 17px 'Josefin Sans', 'Cairo', sans-serif">الرئيسية</button>
+
+<button type="button" data-act="n.go" data-ix="1" style="background: none; border: 0; color: #f2eef5; cursor: pointer; padding: 8px 10px; min-height: 44px; font: 500 17px 'Josefin Sans', 'Cairo', sans-serif">المنتجات</button>
+
+<button type="button" data-act="n.go" data-ix="2" style="background: none; border: 0; color: #f2eef5; cursor: pointer; padding: 8px 10px; min-height: 44px; font: 500 17px 'Josefin Sans', 'Cairo', sans-serif">من نحن</button>
+
+<button type="button" data-act="n.go" data-ix="3" style="background: none; border: 0; color: #f2eef5; cursor: pointer; padding: 8px 10px; min-height: 44px; font: 500 17px 'Josefin Sans', 'Cairo', sans-serif">تواصل معنا</button>
+
+</nav>
+<button type="button" data-act="toggleLang" aria-label="Switch to English" style="background: none; color: #f2eef5; border: 1px solid #8e6aa8; border-radius: 999px; padding: 4px 14px; min-height: 36px; font: 600 14px 'Cairo', sans-serif; cursor: pointer">EN</button>
+<button type="button" class="gs-btn" data-act="openCart" aria-label="السلة (0)" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #5ec8d8; color: #12303a; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle></svg>
+
+</button>
+</div>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: clamp(32px, 6vw, 56px) clamp(16px, 4vw, 40px) 24px">
+<h1 class="gs-h1" style="margin: 0 auto; max-width: 900px; text-align: center; color: #c48ff0; font-weight: 600; font-size: clamp(28px, 4.2vw, 50px); line-height: 1.15">من الرياضي المحترف للمستخدم اليومي، gstore وجهتك لأذكى الأجهزة اللي بتنلبس.</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin-top: clamp(24px, 5vw, 64px)">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 36px">
+<p class="gs-pill" style="margin: 0; background: #333; border: 2px solid #4b2b6b; border-radius: 26px; padding: 16px 36px; font-size: clamp(24px, 3vw, 38px); line-height: 1.15; font-weight: 600; text-align: center"><span style="color: #c48ff0">اكتشف المستقبل</span><br><span style="color: #e9e4ee">على معصمك.</span></p>
+<button type="button" class="gs-btn gs-pill" data-act="goProducts" style="background: #0b0b0b; color: #5ec8d8; border: 1px solid #555; border-radius: 999px; padding: 12px 52px; min-height: 52px; font: 600 20px 'Josefin Sans', 'Cairo', sans-serif; cursor: pointer">تسوّق الآن</button>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center">
+<div class="gs-hero" style="width: min(100%, 400px)"><div class="gs-float"><img src="images/hero-garmin-forerunner-965.png" alt="Garmin Forerunner 965" style="width: 100%; height: auto; display: block"></div></div>
+</div>
+</div>
+</section>
+
+<section id="gs-about" style="max-width: 1200px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 40px)">
+<div class="gs-reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; justify-content: center">
+<img src="images/garmin-edge.png" alt="Garmin Edge" style="width: min(100%, 260px); height: auto; display: block">
+</div>
+<div style="flex: 1.3 1 340px; min-width: 0">
+<h2 style="margin: 0 0 18px; color: #c48ff0; font-weight: 600; font-size: clamp(26px, 3vw, 38px); line-height: 1.15">عدادات دراجات Garmin: سوق أذكى، وتمرّن أقوى</h2>
+<p style="margin: 0; color: #e9e4ee; font-size: 17px; max-width: 34em">عدادات الدراجات من Garmin أداة مثالية للدرّاجين اللي بدهم يتابعوا أداءهم، ويعرفوا طريقهم، ويحسّنوا تمرينهم. سواء كنت بتسوق عالطريق أو بالجبل أو رياضي تحمّل، Garmin عندها عدادات GPS متطورة بتساعدك بكل رحلة.</p>
+</div>
+</div>
+</section>
+
+<section id="gs-products" style="max-width: 1040px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 40px) 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 32px">
+
+<div class="gs-reveal" style="display: flex; min-width: 0"><article class="gs-card" style="flex: 1 1 auto; border: 3px solid #8e5fc0; border-radius: 24px; overflow: hidden; background: #002132; display: flex; flex-direction: column; text-align: center; min-width: 0">
+<h3 style="margin: 0; padding: 12px 10px 0; color: #c48ff0; font-weight: 600; font-size: 19px">Garmin</h3>
+<div style="height: 180px; padding: 10px 16px; display: flex; align-items: center; justify-content: center"><img src="images/garmin-forerunner-965.png" alt="Garmin Forerunner 965" loading="lazy" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+<span style="color: #ff2a2a; font-weight: 700; font-size: 18px; padding-bottom: 10px">[السعر] د.أ</span>
+<div style="background: #425a67; border-top: 3px solid #c48ff0; padding: 10px 12px 14px; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<p style="margin: 0; color: #f2eef5; font-size: 15px; line-height: 1.3"><strong style="display: block">Forerunner 965</strong>ساعة جري وترياثلون مع خرائط</p>
+<button type="button" class="gs-btn" data-act="p.add" data-ix="0" style="margin-top: auto; background: #34495a; color: #c48ff0; border: 0; border-radius: 999px; padding: 6px 22px; min-height: 44px; font: 600 16px 'Josefin Sans', 'Cairo', sans-serif; cursor: pointer">+ أضف للسلة</button>
+</div>
+</article></div>
+
+<div class="gs-reveal" style="display: flex; min-width: 0"><article class="gs-card" style="flex: 1 1 auto; border: 3px solid #8e5fc0; border-radius: 24px; overflow: hidden; background: #002132; display: flex; flex-direction: column; text-align: center; min-width: 0">
+<h3 style="margin: 0; padding: 12px 10px 0; color: #c48ff0; font-weight: 600; font-size: 19px">Wahoo</h3>
+<div style="height: 180px; padding: 10px 16px; display: flex; align-items: center; justify-content: center"><img src="images/wahoo-rival.png" alt="Wahoo RIVAL" loading="lazy" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+<span style="color: #ff2a2a; font-weight: 700; font-size: 18px; padding-bottom: 10px">[السعر] د.أ</span>
+<div style="background: #425a67; border-top: 3px solid #c48ff0; padding: 10px 12px 14px; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<p style="margin: 0; color: #f2eef5; font-size: 15px; line-height: 1.3"><strong style="display: block">RIVAL</strong>ساعة رياضية متعددة الرياضات بـ GPS</p>
+<button type="button" class="gs-btn" data-act="p.add" data-ix="1" style="margin-top: auto; background: #34495a; color: #c48ff0; border: 0; border-radius: 999px; padding: 6px 22px; min-height: 44px; font: 600 16px 'Josefin Sans', 'Cairo', sans-serif; cursor: pointer">+ أضف للسلة</button>
+</div>
+</article></div>
+
+<div class="gs-reveal" style="display: flex; min-width: 0"><article class="gs-card" style="flex: 1 1 auto; border: 3px solid #8e5fc0; border-radius: 24px; overflow: hidden; background: #002132; display: flex; flex-direction: column; text-align: center; min-width: 0">
+<h3 style="margin: 0; padding: 12px 10px 0; color: #c48ff0; font-weight: 600; font-size: 19px">COROS</h3>
+<div style="height: 180px; padding: 10px 16px; display: flex; align-items: center; justify-content: center"><img src="images/coros-pace-2.png" alt="COROS PACE 2" loading="lazy" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+<span style="color: #ff2a2a; font-weight: 700; font-size: 18px; padding-bottom: 10px">[السعر] د.أ</span>
+<div style="background: #425a67; border-top: 3px solid #c48ff0; padding: 10px 12px 14px; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<p style="margin: 0; color: #f2eef5; font-size: 15px; line-height: 1.3"><strong style="display: block">PACE 2</strong>ساعة جري خفيفة بـ GPS</p>
+<button type="button" class="gs-btn" data-act="p.add" data-ix="2" style="margin-top: auto; background: #34495a; color: #c48ff0; border: 0; border-radius: 999px; padding: 6px 22px; min-height: 44px; font: 600 16px 'Josefin Sans', 'Cairo', sans-serif; cursor: pointer">+ أضف للسلة</button>
+</div>
+</article></div>
+
+<div class="gs-reveal" style="display: flex; min-width: 0"><article class="gs-card" style="flex: 1 1 auto; border: 3px solid #8e5fc0; border-radius: 24px; overflow: hidden; background: #002132; display: flex; flex-direction: column; text-align: center; min-width: 0">
+<h3 style="margin: 0; padding: 12px 10px 0; color: #c48ff0; font-weight: 600; font-size: 19px">Garmin</h3>
+<div style="height: 180px; padding: 10px 16px; display: flex; align-items: center; justify-content: center"><img src="images/garmin-edge-1030-plus.png" alt="Garmin Edge 1030 Plus" loading="lazy" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+<span style="color: #ff2a2a; font-weight: 700; font-size: 18px; padding-bottom: 10px">[السعر] د.أ</span>
+<div style="background: #425a67; border-top: 3px solid #c48ff0; padding: 10px 12px 14px; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<p style="margin: 0; color: #f2eef5; font-size: 15px; line-height: 1.3"><strong style="display: block">Edge 1030 Plus</strong>عداد دراجة GPS بشاشة كبيرة</p>
+<button type="button" class="gs-btn" data-act="p.add" data-ix="3" style="margin-top: auto; background: #34495a; color: #c48ff0; border: 0; border-radius: 999px; padding: 6px 22px; min-height: 44px; font: 600 16px 'Josefin Sans', 'Cairo', sans-serif; cursor: pointer">+ أضف للسلة</button>
+</div>
+</article></div>
+
+<div class="gs-reveal" style="display: flex; min-width: 0"><article class="gs-card" style="flex: 1 1 auto; border: 3px solid #8e5fc0; border-radius: 24px; overflow: hidden; background: #002132; display: flex; flex-direction: column; text-align: center; min-width: 0">
+<h3 style="margin: 0; padding: 12px 10px 0; color: #c48ff0; font-weight: 600; font-size: 19px">Wahoo</h3>
+<div style="height: 180px; padding: 10px 16px; display: flex; align-items: center; justify-content: center"><img src="images/wahoo-elemnt.png" alt="Wahoo ELEMNT" loading="lazy" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+<span style="color: #ff2a2a; font-weight: 700; font-size: 18px; padding-bottom: 10px">[السعر] د.أ</span>
+<div style="background: #425a67; border-top: 3px solid #c48ff0; padding: 10px 12px 14px; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<p style="margin: 0; color: #f2eef5; font-size: 15px; line-height: 1.3"><strong style="display: block">ELEMNT</strong>عداد دراجة GPS مع خرائط</p>
+<button type="button" class="gs-btn" data-act="p.add" data-ix="4" style="margin-top: auto; background: #34495a; color: #c48ff0; border: 0; border-radius: 999px; padding: 6px 22px; min-height: 44px; font: 600 16px 'Josefin Sans', 'Cairo', sans-serif; cursor: pointer">+ أضف للسلة</button>
+</div>
+</article></div>
+
+<div class="gs-reveal" style="display: flex; min-width: 0"><article class="gs-card" style="flex: 1 1 auto; border: 3px solid #8e5fc0; border-radius: 24px; overflow: hidden; background: #002132; display: flex; flex-direction: column; text-align: center; min-width: 0">
+<h3 style="margin: 0; padding: 12px 10px 0; color: #c48ff0; font-weight: 600; font-size: 19px">Garmin</h3>
+<div style="height: 180px; padding: 10px 16px; display: flex; align-items: center; justify-content: center"><img src="images/garmin-edge.png" alt="Garmin Edge" loading="lazy" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block"></div>
+<span style="color: #ff2a2a; font-weight: 700; font-size: 18px; padding-bottom: 10px">[السعر] د.أ</span>
+<div style="background: #425a67; border-top: 3px solid #c48ff0; padding: 10px 12px 14px; flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<p style="margin: 0; color: #f2eef5; font-size: 15px; line-height: 1.3"><strong style="display: block">Edge</strong>عداد دراجة GPS بشاشة ملونة</p>
+<button type="button" class="gs-btn" data-act="p.add" data-ix="5" style="margin-top: auto; background: #34495a; color: #c48ff0; border: 0; border-radius: 999px; padding: 6px 22px; min-height: 44px; font: 600 16px 'Josefin Sans', 'Cairo', sans-serif; cursor: pointer">+ أضف للسلة</button>
+</div>
+</article></div>
+
+</div>
+<p style="margin: 18px 0 0; color: #9c94a6; font-size: 13px; text-align: center">الصور من عندك، والأسعار لسا ما تحددت.</p>
+</section>
+
+<section style="max-width: 1040px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px)">
+<div class="gs-banner gs-reveal" style="position: relative; border: 3px solid #c48ff0; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 7; min-height: 200px; background: #c49a6c">
+<img src="images/banner-white-watch.jpg" alt="ساعة رياضية بيضاء على خشب" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; top: 14px; inset-inline-start: 18px; width: clamp(96px, 16vw, 150px); text-align: center; font-family: 'Josefin Sans', sans-serif">
+<div style="background: #fff; color: #e0202a; font-weight: 700; font-size: clamp(30px, 5vw, 52px); line-height: 1.1; padding: 6px 4px 2px; border-radius: 6px 6px 0 0">50%</div>
+<div style="background: #e0202a; color: #fff; font-weight: 700; font-size: clamp(28px, 4.6vw, 48px); line-height: 1.05; padding: 4px 4px 2px">OFF</div>
+<div style="background: #fff; color: #e0202a; font-weight: 700; font-size: 11px; letter-spacing: 1px; padding: 3px 4px; border-radius: 0 0 6px 6px">LIMITED TIME</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1040px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 56px">
+<div class="gs-reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px">
+<div style="flex: 1 1 300px; min-width: 0"><img src="images/running-wrist.jpg" alt="ساعة رياضية على المعصم" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 3px solid #c48ff0; border-radius: 22px"></div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0 0 16px; color: #c48ff0; font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">حسّن طريقة جريك.</h2>
+<p style="margin: 0; color: #e9e4ee; font-size: 17px">حساسات الحركة المتطورة بتقيس إيقاع خطواتك وطولها والارتداد العمودي وأكثر، عشان تحسّن أداءك بالجري.</p>
+</div>
+</div>
+</section>
+
+<section id="gs-contact" style="max-width: 1200px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 40px) 64px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+<div style="flex: 1 1 280px; min-width: 0">
+<h2 style="margin: 0 0 28px; color: #c48ff0; font-weight: 600; font-size: clamp(28px, 3vw, 38px)">تواصل معنا</h2>
+<div style="display: flex; gap: 14px">
+<span aria-label="Facebook" role="img" style="width: 40px; height: 40px; border-radius: 50%; background: #1f6fe0; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 20px 'Josefin Sans', sans-serif">f</span>
+<span aria-label="Instagram" role="img" style="width: 40px; height: 40px; border-radius: 12px; background: #c13584; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.6"></circle></svg></span>
+<span aria-label="LinkedIn" role="img" style="width: 40px; height: 40px; border-radius: 8px; background: #0a66c2; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 18px 'Josefin Sans', sans-serif">in</span>
+</div>
+</div>
+<form data-act="sendContact" style="flex: 1 1 340px; min-width: 0; max-width: 520px; background: #021d2a; border: 2px solid #8e5fc0; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<label for="gs-cname" style="color: #c48ff0">الاسم الكامل</label>
+<input id="gs-cname" name="fullname" style="min-height: 44px; font-size: 16px; border: 0; border-radius: 8px; background: #082a3b; color: #fff; padding: 0 12px">
+<label for="gs-cmail" style="color: #c48ff0; margin-top: 6px">الإيميل</label>
+<input id="gs-cmail" name="email" type="email" style="min-height: 44px; font-size: 16px; border: 0; border-radius: 8px; background: #082a3b; color: #fff; padding: 0 12px">
+<label for="gs-cmsg" style="color: #c48ff0; margin-top: 6px">اكتب رسالتك</label>
+<textarea id="gs-cmsg" name="message" rows="4" style="font-size: 16px; border: 0; border-radius: 8px; background: #082a3b; color: #fff; padding: 10px 12px; resize: vertical; font-family: inherit"></textarea>
+<button type="submit" class="gs-btn" style="align-self: center; margin-top: 12px; background: #5ec8d8; color: #0b2430; border: 0; border-radius: 999px; padding: 6px 48px; min-height: 44px; font: 700 16px 'Josefin Sans', 'Cairo', sans-serif; cursor: pointer">إرسال</button>
+</form>
+</div>
+</section>
+
+<footer style="background: #3f2e47">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 40px; display: flex; flex-direction: column; gap: 10px; font-size: 17px">
+<span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="#5ec8d8" aria-hidden="true"><path d="M3 6h18v12H3z"></path><path d="M3 6l9 7 9-7" fill="none" stroke="#3f2e47" stroke-width="2"></path></svg>الإيميل: [إيميل المتجر]</span>
+<span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="#5ec8d8" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"></path></svg>العنوان: عمّان، الأردن</span>
+</div>
+</footer>
+
+
+
+
+</div>
+<script src="gstore.js"></script>
+</body>
+</html>
